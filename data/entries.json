@@ -1048,9 +1048,9 @@
     "website_url": "https://buzsakilab.com/wp/public-data/",
     "access_status": "open_access",
     "citation_count": null,
-    "category": "electrophysiology",
+    "category": "neural-circuits",
     "categories": [
-      "electrophysiology"
+      "neural-circuits"
     ],
     "tags": [
       "hippocampus",
@@ -2123,9 +2123,9 @@
     "website_url": "https://buzsakilab.com/wp/database/",
     "access_status": "open_access",
     "citation_count": null,
-    "category": "electrophysiology",
+    "category": "neural-circuits",
     "categories": [
-      "electrophysiology"
+      "neural-circuits"
     ],
     "tags": [
       "hippocampus",
@@ -3048,7 +3048,6 @@
     "date": "2026-09-09",
     "doi": "10.1038/s41596-026-01446-7",
     "paper_url": "https://www.nature.com/articles/s41596-026-01446-7",
-    "github_url": "https://github.com/netneurolab/netneurotools",
     "website_url": "https://netneurolab.github.io/netneurotools/",
     "access_status": "paywall_restricted",
     "citation_count": null,
@@ -3081,7 +3080,7 @@
       "MRI"
     ],
     "summary": "netneurotools is a Python toolbox that fills the gap between large, specialized neuroimaging packages — offering modular, trainee-tested functions for the full network neuroscience workflow: fetching datasets and atlases, constructing consensus and surrogate networks, computing graph metrics and spatial statistics, running permutation tests, and visualizing results on brain surfaces. Developed organically by the Misic lab since 2017 and used across more than 15 publications.",
-    "abstract_long": "Modern network neuroscience projects typically involve many moving parts: importing brain atlases, parcellating brain maps, constructing consensus connectivity matrices, computing graph metrics, running spatially-informed statistical tests, and rendering results on brain surfaces. netneurotools fills this gap with nine modules: datasets, networks, metrics, modularity, stats, spatial, plotting, interface, and experimental. BSD-3 licensed, continuously tested via GitHub Actions, and distributed via PyPI and Docker.",
+    "abstract_long": "Modern network neuroscience projects typically involve many moving parts: importing brain atlases, parcellating brain maps, constructing consensus connectivity matrices, computing graph metrics, running spatially-informed statistical tests, and rendering results on brain surfaces. The \"daylight\" between major specialized packages — fMRIPrep, Nilearn, NetworkX, Brain Connectivity Toolbox — is substantial, and trainees are left to develop ad hoc scripts that rarely survive beyond one or two generations. netneurotools fills this gap with nine modules covering the full analytical lifecycle: datasets (programmatic download of atlases, templates, and published datasets), networks (consensus and surrogate network construction), metrics (graph-theoretic measures including communicability, navigation efficiency, and assortativity), modularity (consensus community detection via the Louvain algorithm), stats (correlation, permutation testing, regression, and dominance analysis), spatial (Moran's I, Geary's C, and Lee's L spatial autocorrelation), plotting (surface-based and parcellated brain visualization via PyVista/VTK), interface (parsers for FreeSurfer, CIFTI, and GIfTI formats), and experimental (sandbox for community contributions). BSD-3 licensed, continuously tested via GitHub Actions, and distributed via PyPI and Docker.",
     "data_acquisition": "Not applicable — a general-purpose toolbox for any parcellated brain imaging data (MRI connectivity matrices, brain maps, atlases); operates on regionalized data rather than raw imaging",
     "language": "Python",
     "animal": "Not species-specific (primarily demonstrated on human MRI data)",
@@ -3093,19 +3092,19 @@
       "notes": ""
     },
     "tutorial": "",
-    "tutorial_intro": "netneurotools is installed via <code>pip install netneurotools</code> and works on any parcellated brain data. The nine modules cover the full workflow from data ingestion to visualization. Modules are decoupled and can be used independently.",
+    "tutorial_intro": "netneurotools is installed via pip and works on any parcellated brain data — connectivity matrices, brain maps, or atlases. The typical workflow starts with the <code>datasets</code> module to fetch standard atlases or published datasets, then passes through <code>networks</code>, <code>metrics</code>/<code>modularity</code>, and <code>stats</code> for analysis, and ends with <code>plotting</code> for surface visualization. Modules are decoupled and can be used independently.",
     "tutorial_steps": [
-      "Install and import: <code>pip install netneurotools</code>, then <code>from netneurotools import datasets, networks, metrics, modularity, stats, spatial, plotting</code>.",
-      "Use <code>datasets</code> to programmatically fetch standard templates, atlases, and published datasets with automatic caching — e.g. <code>datasets.fetch_schaefer2018()</code>, <code>datasets.fetch_cammoun2012()</code>, or published datasets from the lab's papers.",
-      "Use <code>networks</code> to build group-representative connectivity matrices (<code>struct_consensus()</code>) or generate distance-preserving surrogate networks for null-model testing (<code>match_length_degree_distribution()</code>).",
-      "Use <code>metrics</code> for graph-theoretic measures (communicability, navigation efficiency, assortativity) and <code>modularity</code> for consensus community detection via Louvain across multiple resolutions.",
-      "Use <code>stats</code> for permutation-based correlation tests, dominance analysis, and confound regression. Use <code>spatial</code> for Moran's I, Geary's C, and Lee's L spatial autocorrelation.",
-      "Use <code>plotting</code> to render results on the brain surface: <code>pv_plot_parcellated_data()</code> for cortical surface maps, <code>plot_mod_heatmap()</code> for community-ordered connectivity heatmaps."
+      "Install via pip: <code>pip install netneurotools</code>. For the latest development version: <code>pip install git+https://github.com/netneurolab/netneurotools.git</code>.",
+      "Fetch a standard dataset or atlas using the <code>datasets</code> module — for example <code>nnt.datasets.fetch_schaefer2018()</code> returns a Schaefer parcellation, and published datasets from the lab's papers (myelin maps, connectivity matrices, receptor maps) can be fetched similarly with no manual downloading required.",
+      "Construct a consensus or surrogate network using the <code>networks</code> module. <code>nnt.networks.struct_consensus()</code> builds a group-representative structural connectivity matrix using distance-dependent thresholding; <code>nnt.networks.match_length_degree_distribution()</code> generates surrogate networks for null-model testing.",
+      "Compute graph-theoretic or communication metrics with the <code>metrics</code> module (e.g. <code>communicability_wei()</code>, <code>navigation_wu()</code>, <code>assortativity_und()</code>), or detect community structure with <code>nnt.modularity.consensus_modularity()</code>, which runs Louvain across multiple resolutions and derives a robust consensus partition.",
+      "Run statistical tests with the <code>stats</code> module — <code>permtest_pearsonr()</code> for spin-test-corrected correlations between brain maps, <code>get_dominance_stats()</code> for per-predictor variance decomposition in multiple regression — or spatial autocorrelation with <code>nnt.spatial.morans_i()</code>.",
+      "Visualize results on the brain surface with <code>nnt.plotting.pv_plot_parcellated_data()</code> (parcellated values on a cortical surface mesh, customizable views and colormaps) or <code>nnt.plotting.plot_mod_heatmap()</code> for community-ordered connectivity heatmaps."
     ],
-    "tutorial_output": "Group-representative connectivity matrices, surrogate network ensembles, per-node graph metrics, community assignment vectors, permutation p-values, dominance statistics, spatial autocorrelation coefficients, and rendered brain surface figures.",
+    "tutorial_output": "Depending on which modules you use: consensus connectivity matrices, surrogate network ensembles, graph metrics per node or edge, community assignments, permutation p-values, dominance statistics, spatial autocorrelation coefficients, or rendered brain surface figures — all as standard Python objects (numpy arrays, pandas DataFrames) or saved figures.",
     "sample_data": {
-      "text": "The datasets module provides direct access to the datasets used in the paper's three tutorial examples.",
-      "url": "https://netneurolab.github.io/netneurotools/auto_examples/index.html"
+      "text": "",
+      "url": ""
     },
     "code": {
       "repo_url": "https://github.com/netneurolab/netneurotools",
@@ -3138,15 +3137,12 @@
     "date": "2026-10-27",
     "doi": "10.1016/j.celrep.2026.118027",
     "paper_url": "https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01105-8",
-    "github_url": "https://github.com/Kim-Neuroscience-Lab/mapseq_processing_kimlab",
     "website_url": "",
     "access_status": "open_access",
     "citation_count": null,
-    "category": "gene-protein-analysis",
+    "category": "neural-circuits",
     "categories": [
-      "gene-protein-analysis",
-      "image-analysis",
-      "brain-imaging"
+      "neural-circuits"
     ],
     "tags": [
       "MAPseq",
@@ -3167,9 +3163,9 @@
       "mouse",
       "Python"
     ],
-    "summary": "Using MAPseq barcoded single-cell tracing alongside retrograde and anterograde bulk methods, Jacobs et al. map how V1 cortico-cortical projection neurons develop their axonal targeting to eleven higher visual areas across postnatal development, finding that individual neurons initialize specific projection motifs early and retain them with little variation.",
-    "abstract_long": "The mammalian visual cortex establishes highly stereotyped long-range connectivity, yet whether this specificity arises from exuberant outgrowth followed by pruning or from initially directed axonal targeting has remained unresolved. MAPseq single-cell profiling of thousands of individual V1 CCPNs revealed that projection motif complexity, target number per neuron, and motif frequencies remained largely stable across timepoints (99.87% unique barcode rate; 584,899 total barcodes), arguing against global inter-areal reorganization and supporting a directed guidance model.",
-    "data_acquisition": "MAPseq (Multiplexed Analysis of Projections by Sequencing) using barcoded Sindbis virus injected into V1; brains harvested 48h post-injection, target areas microdissected at -20C, RNA extracted and sequenced (NextSeq/NovaSeq); complemented by retrograde (CTB, AAV-retro) and anterograde (VSV, rabies) bulk tracing",
+    "summary": "Using MAPseq barcoded single-cell tracing alongside retrograde and anterograde bulk methods, Jacobs et al. map how V1 cortico-cortical projection neurons develop their axonal targeting to eleven higher visual areas across postnatal development, finding that individual neurons initialize specific projection motifs early and retain them with little variation — supporting a directed guidance model over exuberant growth and pruning.",
+    "abstract_long": "The mammalian visual cortex establishes highly stereotyped long-range connectivity, yet whether this specificity arises from exuberant outgrowth followed by pruning or from initially directed axonal targeting has remained unresolved. Jacobs et al. systematically map the postnatal development of V1 cortico-cortical projection neurons (CCPNs) to eleven higher visual areas (HVAs) across three postnatal windows (P14→P16, P22→P24, P60+→P62+) using a battery of tracing approaches. Bulk retrograde tracing (CTB, AAV-retro) revealed that medial HVAs are innervated days earlier than lateral ones, while anterograde tracing (VSV, barcoded Sindbis) showed that medial circuits refine gradually while lateral circuits transiently overshoot and then prune rapidly by P24. Feedback projections from HVAs to V1 emerged with less spatiotemporal heterogeneity than feedforward projections, producing progressive \"like-to-like\" reciprocal connectivity. Crucially, MAPseq single-cell profiling of thousands of individual V1 CCPNs across development revealed that projection motif complexity, target number per neuron, and motif frequencies remained largely stable across timepoints (99.87% unique barcode rate; 584,899 total barcodes). Together these results argue against global inter-areal axon reorganization and support a directed guidance model in which distinct CCPN subtypes establish selective projections early, with subsequent local, target-dependent refinement.",
+    "data_acquisition": "MAPseq (Multiplexed Analysis of Projections by Sequencing) using barcoded Sindbis virus injected into V1; brains harvested 48h post-injection, target areas microdissected at −20°C, RNA extracted and sequenced (NextSeq/NovaSeq); complemented by retrograde (CTB, AAV-retro) and anterograde (VSV, rabies) bulk tracing",
     "language": "Python",
     "animal": "Mouse",
     "gpu_required": "",
@@ -3180,19 +3176,19 @@
       "notes": ""
     },
     "tutorial": "",
-    "tutorial_intro": "This repository contains the Kim Lab's downstream MAPseq analysis pipeline, which picks up from the output of the CSHL Zador Lab <code>mapseq-processing</code> pipeline. The CSHL pipeline takes raw FASTQ files and produces per-sample <code>.nbcm.tsv</code> barcode count matrices. The Kim Lab scripts then filter, normalize, and analyze these matrices to identify projection motifs.",
+    "tutorial_intro": "This repository contains the Kim Lab's downstream MAPseq analysis pipeline, which picks up from the output of the CSHL Zador Lab <code>mapseq-processing</code> pipeline. The CSHL pipeline takes raw FASTQ files and produces per-sample <code>.nbcm.tsv</code> barcode count matrices (rows = neurons/barcodes, columns = dissected brain regions). The Kim Lab scripts then filter, normalize, and analyze these matrices to identify projection motifs and quantify projection strengths across animals and developmental timepoints. There is also a GUI wizard for the main processing step and a macOS automated install for reproducing the paper's dataset.",
     "tutorial_steps": [
-      "Run the CSHL upstream pipeline first (<a href=\"https://github.com/ZadorLaboratory/mapseq-processing\">ZadorLaboratory/mapseq-processing</a>) on your raw FASTQ files to produce per-sample <code>.nbcm.tsv</code> barcode count matrices.",
-      "Install the Kim Lab pipeline: clone the repo, create a conda environment (<code>conda create -n mapseq_processing python==3.9 pip</code>), activate it, and run <code>pip install -r requirements.txt</code>.",
-      "Run <code>preprocess_and_aggregate.py</code> on your <code>.nbcm.tsv</code> files. This standardizes column names, applies noise thresholding based on the negative control column, and concatenates replicates into <code>aggregated_cleaned_matrix.tsv</code>.",
-      "Run <code>process-nbcm-tsv.py</code> on the aggregated matrix. Required arguments: output directory (<code>-o</code>), input data (<code>-d</code>), file prefix (<code>-s</code>), and column labels (<code>-l</code>, e.g. <code>\"area,area,neg,inj,area\"</code>). This applies barcode filtering, normalizes projection strengths, and identifies projection motifs.",
-      "Run the numbered helper scripts in order from <code>helpers/scripts/</code> (01 through 13). Use <code>run_commands.sh</code> for batch execution with automatic logging.",
-      "Check outputs with <code>postprocessing_checks.py</code> and generate publication-ready figures with <code>figure_generation/generate_figure_from_outputs.py</code>."
+      "Run the CSHL upstream pipeline first (<a href=\"https://github.com/ZadorLaboratory/mapseq-processing\">ZadorLaboratory/mapseq-processing</a>) on your raw FASTQ files to produce per-sample <code>.nbcm.tsv</code> barcode count matrices — the Kim Lab scripts start from these files, not raw sequencing data.",
+      "Install the Kim Lab pipeline: clone the repo, create a conda environment (<code>conda create -n mapseq_processing python==3.9 pip</code>), activate it, and run <code>pip install -r requirements.txt</code>. On macOS you can also use the automated install script from the releases page to reproduce the paper dataset end-to-end.",
+      "Run <code>preprocess_and_aggregate.py</code> on your <code>.nbcm.tsv</code> files. This script standardizes column names across replicates (interactive prompts map original headers to standardized ones), applies noise thresholding based on the negative control column (mean + SD), removes rows where the negative control is non-zero, and concatenates replicates into a single <code>aggregated_cleaned_matrix.tsv</code>.",
+      "Run the main analysis script <code>process-nbcm-tsv.py</code> on the aggregated matrix. Required arguments: output directory (<code>-o</code>), input data (<code>-d</code>), file prefix (<code>-s</code>), and a comma-separated list of column labels (<code>-l</code>, e.g. <code>\"area,area,neg,inj,area\"</code> — use <code>neg</code> for negative controls and <code>inj</code> for the injection site column). This applies stringent barcode filtering (injection UMI ≥ 300, target UMI ≥ 10 in at least one area, injection/target ratio ≥ 10), normalizes projection strengths, and identifies projection motifs.",
+      "Run the numbered helper scripts in order from <code>helpers/scripts/</code>: motif analysis per animal (01), projection analysis (02), composition by age (03), proportions over time (04), motif frequency (05), motif divergence (06, requires 05), trajectory analysis (07, requires 05), clustering (08, requires 07), and projection strength visualization (09). For convenience, use <code>run_commands.sh</code> to execute all steps from <code>all_commands.txt</code> with automatic logging.",
+      "Check outputs with <code>postprocessing_checks.py</code>, which parses log files for errors and verifies expected output files across all processing and helper script directories. Finally, generate publication-ready figures with <code>figure_generation/generate_figure_from_outputs.py</code>."
     ],
-    "tutorial_output": "Filtered barcode-by-region matrices, projection motif classifications per neuron, motif frequency statistics, projection strength heatmaps, motif divergence metrics, clustering results, and publication figures.",
+    "tutorial_output": "Filtered and normalized barcode-by-region matrices (one row per neuron), projection motif classifications (each neuron assigned to a motif based on which target areas it innervates), per-animal and cohort-level motif frequency statistics, projection strength heatmaps, motif divergence metrics across developmental timepoints, k-means clustering results, and multi-panel publication figures.",
     "sample_data": {
-      "text": "A truncated sample dataset is provided in the repository for testing.",
-      "url": "https://github.com/Kim-Neuroscience-Lab/mapseq_processing_kimlab"
+      "text": "",
+      "url": ""
     },
     "code": {
       "repo_url": "https://github.com/Kim-Neuroscience-Lab/mapseq_processing_kimlab",
@@ -3205,7 +3201,8 @@
       }
     ],
     "related_ids": [
-      "2025-07-01-projection-tags"
+      "2025-07-01-projection-tags",
+      "2020-11-10-spikeinterface"
     ],
     "added_date": "2026-09-26",
     "added_by": "manual",
@@ -3220,13 +3217,12 @@
     "date": "2021-12-20",
     "doi": "10.1038/s41598-021-03626-9",
     "paper_url": "https://www.nature.com/articles/s41598-021-03626-9",
-    "github_url": "https://github.com/LernerLab/GuPPy",
     "website_url": "https://guppy.readthedocs.io",
     "access_status": "open_access",
     "citation_count": null,
-    "category": "brain-imaging",
+    "category": "electrophysiology",
     "categories": [
-      "brain-imaging",
+      "electrophysiology",
       "statistical-analysis"
     ],
     "tags": [
@@ -3250,11 +3246,11 @@
       "GUI",
       "Python"
     ],
-    "summary": "GuPPy (Guided Photometry Analysis in Python) is a GUI-driven, cross-platform Python toolbox for fiber photometry data analysis. It covers the full workflow from raw signal extraction through ΔF/F or z-score computation, artifact correction, PSTH generation, peak detection, area under the curve, and multi-animal group comparisons — requiring no programming knowledge to use.",
-    "abstract_long": "Fiber photometry has grown rapidly as a method for recording in vivo bulk neural activity, but analysis pipelines have remained largely lab-specific and unpublished. GuPPy standardizes this workflow in a GUI-driven, cross-platform Python tool built on Anaconda, designed for users with minimal programming background. It accepts data from TDT processors, Neurophotometrics CSV files, or a generic CSV format. The analysis workflow includes artifact removal, ΔF/F computation using isosbestic control normalization, z-score calculation, PSTH generation, transient detection, and group averaging.",
-    "data_acquisition": "Fiber photometry recordings from any commercial or DIY acquisition system — natively supports TDT/Synapse, Neurophotometrics, and a generic CSV format; behavioral event timestamps accepted as TDT stores or CSV files",
+    "summary": "GuPPy (Guided Photometry Analysis in Python) is a GUI-driven, cross-platform Python toolbox for fiber photometry data analysis. It covers the full workflow from raw signal extraction through ΔF/F or z-score computation, artifact correction, peri-stimulus time histogram (PSTH) generation, peak detection, area under the curve, and multi-animal group comparisons — requiring no programming knowledge to use.",
+    "abstract_long": "Fiber photometry has grown rapidly as a method for recording in vivo bulk neural activity, but analysis pipelines have remained largely lab-specific and unpublished. GuPPy standardizes this workflow in a GUI-driven, cross-platform Python tool built on Anaconda, designed for users with minimal programming background while remaining open and modifiable for those with Python experience. GuPPy accepts data from Tucker Davis Technologies (TDT) processors in tank/block format, Neurophotometrics CSV files, or a generic CSV format covering DIY and other hardware. The analysis workflow begins with artifact removal (trimming the recording start or manually selecting segments to keep), then computes ΔF/F using isosbestic control normalization (or exponential fitting if no isosbestic channel was recorded), and optionally converts to z-score (standard, baseline, or modified). PSTHs are generated around user-defined behavioral event timestamps, with baseline correction, AUC (trapezoidal method), and peak analysis computed per event window. Transient detection uses a MAD-based moving window approach. Results and figures are saved in HDF5/CSV and PNG/SVG formats, respectively. Batch processing across sessions and group averaging across animals are both supported.",
+    "data_acquisition": "Fiber photometry recordings from any commercial or DIY acquisition system — natively supports Tucker Davis Technologies (TDT/Synapse tank-block format), Neurophotometrics (NPM CSV format), and a generic CSV format for other hardware; behavioral event timestamps accepted as TDT stores or CSV files",
     "language": "Python",
-    "animal": "Not species-specific; demonstrated in mouse with GCaMP7b and dLight1.3b",
+    "animal": "Not species-specific; demonstrated in mouse (C57BL/6, DAT-Cre) with GCaMP7b and dLight1.3b",
     "gpu_required": "",
     "difficulty": "beginner",
     "subjects": {
@@ -3263,18 +3259,18 @@
       "notes": ""
     },
     "tutorial": "",
-    "tutorial_intro": "GuPPy runs entirely through a series of GUIs — no command-line or coding required. The workflow has three main stages: setting input parameters, specifying storenames (for TDT data) or CSV files, and running the analysis. Batch mode is triggered simply by selecting multiple folders.",
+    "tutorial_intro": "GuPPy runs entirely through a series of GUIs — no command-line or coding required. The workflow has three main stages: setting input parameters, specifying storenames (for TDT data) or CSV files, and running the analysis. Single sessions and batch processing across multiple sessions use the same GUIs; batch mode is triggered simply by selecting multiple folders.",
     "tutorial_steps": [
-      "Install Anaconda (any OS), then install GuPPy following the GitHub Wiki instructions. Minimum 8 GB RAM; 2-4 core processor recommended for batch processing.",
-      "Open the <strong>Input Parameters GUI</strong>. Select the folder(s) where recorded data is stored. Set key parameters: isosbestic control channel, output as ΔF/F or z-score, PSTH window [A, B] in seconds, and moving window size for transient detection (default 15 s).",
-      "If using TDT data, open the <strong>Open Storenames GUI</strong> to specify which stores contain your signal and isosbestic channels. GuPPy applies a zero-phase moving average filter before fitting.",
-      "Run the analysis. GuPPy fits the isosbestic control to the signal (least-squares polynomial fit, degree 1) and computes ΔF/F = (Signal − Fitted Control) / Fitted Control. The trace is displayed for inspection before continuing.",
-      "Inspect outputs in the <strong>Visualization GUI</strong>: browse PSTH trials, plot mean PSTH ± SEM, view heatmaps, inspect peak detection. For group analysis, set 'Average Group' to True and re-run."
+      "Install Anaconda (any OS), then install GuPPy following the instructions on the GitHub Wiki. Minimum system requirements are 8 GB RAM; a 2–4 core processor is recommended for batch processing of more than 10 sessions.",
+      "Open the <strong>Input Parameters GUI</strong>. Select the folder(s) where your recorded data is stored (one folder = single processing; multiple folders = batch processing). Set key parameters: whether you have an isosbestic control channel to use for normalization, whether to display output as ΔF/F or z-score (standard/baseline/modified), the PSTH window [A, B] in seconds around each event, and the moving window size for transient detection (default 15 s, adjust for your sampling rate). Artifact correction options are also set here — you can trim a fixed duration from the recording start or enable manual artifact removal.",
+      "If using TDT data, open the <strong>Open Storenames GUI</strong> to specify which TDT stores contain your signal and isosbestic channels. For Neurophotometrics or CSV data, provide channel information as prompted. GuPPy will apply a zero-phase moving average filter to both channels to reduce high-frequency noise before fitting.",
+      "Run the analysis. GuPPy fits the isosbestic control to the signal channel (least-squares polynomial fit, degree 1) and computes ΔF/F = (Signal − Fitted Control) / Fitted Control. If no isosbestic channel was recorded, GuPPy smooths the signal and fits an exponential to approximate photobleaching. The resulting trace is displayed for inspection before continuing.",
+      "Inspect outputs using the <strong>Visualization GUI</strong>: browse individual PSTH trials, plot mean PSTH ± SEM, overlay multiple event types on the same graph, view per-trial heatmaps, and inspect peak detection results (amplitude and frequency). For group analysis, re-select all session folders in the Input Parameters GUI, set 'Average Group' to True, and re-run — GuPPy averages results across sessions and supports multi-group PSTH overlays for condition comparisons."
     ],
-    "tutorial_output": "Per-session HDF5/CSV files with ΔF/F and z-score traces, PSTH matrices, peak statistics, and AUC values. Figures saved as PNG and SVG. All outputs readable in MATLAB via HDF5.",
+    "tutorial_output": "Per-session HDF5/CSV files containing ΔF/F and z-score traces, per-event PSTH matrices, peak timestamps with amplitude and frequency statistics, and AUC values per event window. Figures are saved as PNG (for documents) and SVG (for vector editing in Illustrator, Inkscape, or PowerPoint). All outputs are readable in MATLAB via the HDF5 format.",
     "sample_data": {
-      "text": "Sample data in TDT and CSV formats provided on the GitHub Wiki page.",
-      "url": "https://github.com/LernerLab/GuPPy/wiki"
+      "text": "",
+      "url": ""
     },
     "code": {
       "repo_url": "https://github.com/LernerLab/GuPPy",
@@ -3282,8 +3278,12 @@
     },
     "extra_links": [
       {
-        "label": "Step-by-step user guide",
+        "label": "Step-by-step user guide and tutorials",
         "url": "https://github.com/LernerLab/GuPPy/wiki"
+      },
+      {
+        "label": "Zenodo archive",
+        "url": "https://zenodo.org/badge/latestdoi/382176345"
       },
       {
         "label": "ReadTheDocs tutorials",
@@ -3291,7 +3291,8 @@
       }
     ],
     "related_ids": [
-      "2020-06-22-brain-states-connectivity"
+      "2020-06-22-brain-states-connectivity",
+      "2020-11-10-spikeinterface"
     ],
     "added_date": "2026-09-26",
     "added_by": "manual",
@@ -3306,7 +3307,6 @@
     "date": "2018-11-21",
     "doi": "10.1016/j.neuron.2018.09.031",
     "paper_url": "https://www.cell.com/neuron/fulltext/S0896-6273(18)30820-1",
-    "github_url": "https://github.com/tortlab/tSC",
     "website_url": "https://neurocodeforager.org/assets/tSC",
     "access_status": "open_access",
     "citation_count": null,
@@ -3333,31 +3333,31 @@
       "rat",
       "Python"
     ],
-    "summary": "tSC (theta-nested Spectral Components) is an unsupervised framework that decomposes CA1 hippocampal LFP into the spectral components nested within individual theta cycles, using ensemble empirical mode decomposition (EEMD) followed by ICA or NMF. It reveals that cycle-to-cycle variability of theta-nested oscillations reflects dynamic switching between hippocampal operating modes linked to different stages of spatial memory.",
-    "abstract_long": "Lopes-dos-Santos et al. developed an unsupervised single-cycle profiling framework: EEMD decomposes raw LFPs into theta and supra-theta signals; a Morlet wavelet spectrogram is computed per theta cycle; ICA extracts statistically independent theta-nested spectral components. Five consistent tSCs emerged: tSC1 (22-Hz beta), tSC2 (35-Hz slow gamma), tSC3 (54-Hz mid-gamma), tSC4 (80-Hz mid-gamma), tSC5 (>100-Hz fast gamma). tSC4 cycles showed the strongest replay in SPW-Rs; tSC4 was strengthened during learning while tSC1-3 increased during retrieval.",
-    "data_acquisition": "Multichannel extracellular tetrode recordings of LFPs and principal cell spiking from CA1 pyramidal layer during open field and goal-directed spatial tasks; data stored as numpy binary files per channel per session",
-    "language": "Python 2",
+    "summary": "tSC (theta-nested Spectral Components) is an unsupervised framework that decomposes CA1 hippocampal LFP into the spectral components nested within individual theta cycles, using ensemble empirical mode decomposition (EEMD) followed by ICA or NMF. It reveals that cycle-to-cycle variability of theta-nested oscillations (beta, slow gamma, two mid-gamma, fast gamma) reflects dynamic switching between hippocampal operating modes linked to different stages of spatial memory.",
+    "abstract_long": "Theta oscillations in the hippocampal CA1 area co-occur with faster oscillations spanning the gamma band, but whether these computations are consistent across theta cycles or tuned on a cycle-by-cycle basis was unknown. Lopes-dos-Santos et al. developed an unsupervised single-cycle profiling framework: first, ensemble empirical mode decomposition (EEMD) decomposes raw LFPs into theta and supra-theta signals; second, a Morlet wavelet spectrogram (10–200 Hz) is computed for the supra-theta signal and averaged within each theta cycle boundary to yield a \"spectral signature\" per cycle; third, ICA (or optionally NMF) extracts statistically independent theta-nested spectral components (tSCs) from the matrix of spectral signatures across all cycles. Five consistent tSCs emerged across 20 recording days in 10 mice and in rat CA1: tSC1 (22-Hz beta), tSC2 (35-Hz slow gamma), tSC3 (54-Hz mid-gamma), tSC4 (80-Hz mid-gamma), and tSC5 (>100-Hz fast gamma). Each tSC is associated with distinct theta phase-amplitude coupling profiles and distinguishable principal cell ensembles. Crucially, co-firing during tSC4 (80-Hz mid-gamma) cycles showed the strongest replay in subsequent sharp-wave/ripple events. During a goal-directed spatial task, tSC4 was strengthened during learning while tSC1, tSC2, and tSC3 increased during retrieval, establishing complementary mnemonic roles for the theta-nested operating modes.",
+    "data_acquisition": "Multichannel extracellular tetrode recordings of LFPs and principal cell spiking from CA1 pyramidal layer during open field exploration and goal-directed spatial memory tasks; data stored as binary numpy files per channel per session",
+    "language": "Python 2 (depends on numpy, scipy, scikit-learn, pandas, matplotlib)",
     "animal": "Mouse; also validated in rat",
     "gpu_required": "",
     "difficulty": "intermediate",
     "subjects": {
-      "count": "10 mice, 20 recording days",
+      "count": "",
       "strains": "",
       "notes": ""
     },
     "tutorial": "",
-    "tutorial_intro": "The tSC framework is a command-line Python 2 tool: <code>tSC.py</code> and <code>EMDlib.py</code>. LFP data must be stored as numpy binary files with naming convention <code>[basename]_[session].eeg.[channel]</code>. Dataset, codes, and tutorial are available under <a href=\"https://neurocodeforager.org/assets/tSC\">assets/tSC</a> on this site.",
+    "tutorial_intro": "The tSC framework is a command-line Python 2 tool consisting of two scripts: <code>tSC.py</code> (main pipeline) and <code>EMDlib.py</code> (EEMD library). LFP data must be stored as numpy binary files with the naming convention <code>[basename]_[session].[affix].[channel]</code> (e.g. <code>mst158-1809-0124_2.eeg.4</code>). A Docker container and example data (3 sessions, channel 4) are provided for testing. The dataset, codes, and tutorial are available under <code>assets/tSC</code> on this site.",
     "tutorial_steps": [
-      "Download the tSC package and install dependencies: <code>pip install -r requirements.txt</code>. Python 2 is required. Alternatively use the provided Docker container.",
-      "Organize LFP data as numpy binary files: <code>[basename]_[session].eeg.[channel]</code>. Default sampling rate 1250 Hz (adjustable with <code>sr=</code>).",
-      "Run tSC extraction: <code>python2 tSC.py /data/[basename] ses=2,4,6 ch=4</code>. Combining multiple sessions is recommended. Optional: <code>nPCs=5</code>, <code>dimrec=nmf</code>, <code>nCPUs=N</code>.",
-      "Inspect the tSC dictionary (<code>.tSC.ica</code>): contains component vectors, per-cycle spectral signatures (cyclePSDs), and per-cycle tSC strengths (projections). A scikit-learn model file (<code>.tSC.ica.model</code>) allows cross-session projection.",
-      "Generate theta phase-gamma coupling plots from Jupyter: <code>tsc.plotMeantSCcycle(base, ChLabel=4, sessions=[2,4,6])</code>."
+      "Download the tSC package (codes + example data + tutorial) from the link above. Install dependencies: <code>pip install -r requirements.txt</code> (numpy, scipy, scikit-learn, pandas, matplotlib). The tool requires Python 2. Alternatively, use the provided Docker container: <code>docker build -t single-cycle-test . && docker run -it single-cycle-test</code>.",
+      "Organize your LFP data as numpy binary files following the naming convention <code>[basename]_[session].eeg.[channel]</code>. Each file contains the raw LFP signal for one channel of one session, loadable via <code>numpy.load</code>. The default assumed sampling rate is 1250 Hz (adjustable with <code>sr=</code>).",
+      "Run tSC extraction from the terminal: <code>python2 tSC.py /data/[basename]</code>. This processes all matching session/channel files automatically. To specify sessions and channels explicitly: <code>python2 tSC.py /data/[basename] ses=2,4,6 ch=4</code>. Combining multiple sessions is recommended — more cycles improve component extraction. Key optional parameters: <code>nPCs=5</code> (number of components, default 5), <code>dimrec=nmf</code> (use NMF instead of ICA), <code>freqs=f1,f2,...</code> (custom spectrogram frequencies), <code>nCPUs=N</code> (parallelization workers for EEMD).",
+      "The algorithm writes 8 output files per session/channel to the data folder: EEMD intrinsic mode functions (<code>.emd</code>), instantaneous amplitude/frequency (<code>.emd.ia</code>, <code>.emd.if</code>), theta cycle boundaries (<code>.theta.cycles</code>), theta phase (<code>.theta.phase</code>), and — most importantly — the tSC dictionary (<code>.tSC.ica</code>) containing the component vectors, per-cycle spectral signatures, and per-cycle tSC strengths (projections).",
+      "To generate the theta phase-gamma coupling plot (as in Figure 1 of the paper), load the outputs in a Jupyter notebook and call <code>tsc.plotMeantSCcycle(base, ChLabel=4, sessions=[2,4,6])</code>. This visualizes the mean LFP amplitude at each theta phase for cycles dominated by each tSC."
     ],
-    "tutorial_output": "tSC dictionary (.tSC.ica) with component vectors, per-cycle spectral signatures, and tSC strengths; theta cycle boundary timestamps; instantaneous theta phase; EEMD intrinsic mode functions; saved ICA model for cross-session projection.",
+    "tutorial_output": "Per session and channel: the tSC dictionary (<code>.tSC.ica</code>) containing tSC vectors (frequency × component), per-cycle spectral signatures (cycles × frequencies), and per-cycle tSC strengths (cycles × components); theta cycle boundary timestamps; instantaneous theta phase; and EEMD intrinsic mode functions. A scikit-learn ICA model (<code>.tSC.ica.model</code>) is also saved, allowing tSCs extracted in one session to be projected onto another.",
     "sample_data": {
-      "text": "Example LFP data (3 sessions, channel 4, mouse CA1) included in the tSC package under assets/tSC.",
-      "url": "https://data.mrc.ox.ac.uk/data-set/tsc"
+      "text": "",
+      "url": ""
     },
     "code": {
       "repo_url": "https://github.com/tortlab/tSC",
@@ -3366,97 +3366,10 @@
     "extra_links": [
       {
         "label": "Tutorial PDF",
-        "url": "https://github.com/paulagsotres/neurocodeforager/blob/main/assets/tSC/tSC%20tutorial.pdf"
+        "url": "https://neurocodeforager.org/assets/tSC/tSC%20tutorial.pdf"
       }
     ],
     "related_ids": [
-      "2022-02-04-valero-subthreshold-optogenetics",
-      "2025-09-04-valero-interneurons-hippocampal-spatial-code"
-    ],
-    "added_date": "2026-09-26",
-    "added_by": "manual",
-    "verified": true
-  },
-  {
-    "id": "2025-12-17-ripple-csd-classifier",
-    "title": "Hippocampal ripple diversity organizes neuronal reactivation dynamics in the offline brain",
-    "authors": "Castelli M., Lopes-dos-Santos V., Gava G.P., Lambiotte R., Dupret D.",
-    "journal": "Neuron",
-    "year": 2025,
-    "date": "2025-12-17",
-    "doi": "10.1016/j.neuron.2025.09.012",
-    "paper_url": "https://www.cell.com/neuron/fulltext/S0896-6273(25)00700-7",
-    "github_url": "https://github.com/mcastelli98/Ripple-CSDprof-classifier",
-    "website_url": "https://zenodo.org/doi/10.5281/zenodo.16995136",
-    "access_status": "open_access",
-    "citation_count": null,
-    "category": "electrophysiology",
-    "categories": [
-      "electrophysiology"
-    ],
-    "tags": [
-      "sharp-wave ripples",
-      "hippocampus",
-      "CA1",
-      "current source density",
-      "local field potential",
-      "LDA",
-      "linear discriminant analysis",
-      "laminar profile",
-      "memory consolidation",
-      "memory reactivation",
-      "silicon probe",
-      "ripple classification",
-      "pyramidal layer",
-      "lacunosum moleculare",
-      "radiatum",
-      "sleep",
-      "coactivity",
-      "Python",
-      "scikit-learn"
-    ],
-    "summary": "Castelli, Lopes-dos-Santos et al. show that CA1 hippocampal ripples divide into two laminar types — Radsink and LMsink — which recruit different neuronal populations and support parallel reactivation channels. The accompanying LDA classifier infers ripple type from CA1 pyramidal layer LFP alone, requiring no CSD recording.",
-    "abstract_long": "By profiling individual ripples using laminar CSD in mouse CA1, Castelli et al. identified Radsink ripples (dominant sink in stratum radiatum) and LMsink ripples (dominant sink in lacunosum-moleculare). Radsink ripples integrate superficial and deep CA1 cells into denser, higher-dimensional coactivity motifs that stably reactivate recent experiences. LMsink ripples recruit deep cells into sparser, lower-dimensional motifs that drift from prior to recent representations. A pretrained LDA classifier enables ripple-type inference from pyramidal layer LFP waveforms alone.",
-    "data_acquisition": "LFP from 64-channel silicon probes spanning CA1 somato-dendritic axis (1250 Hz), mouse sleep/rest sessions; 38 sessions from 5 mice",
-    "language": "Python",
-    "animal": "Mouse",
-    "gpu_required": "",
-    "difficulty": "intermediate",
-    "subjects": {
-      "count": "5 mice, 38 sleep/rest sessions",
-      "strains": "",
-      "notes": ""
-    },
-    "tutorial": "",
-    "tutorial_intro": "The classifier (<code>ripple_classifier</code> Python package) requires only CA1 pyramidal layer LFP — no CSD recording needed. Example data (one mouse sleep/rest session, 64-channel probe) included.",
-    "tutorial_steps": [
-      "Set up environment: <code>conda create --name ripple_env python=3.10 numpy pandas scipy scikit-learn matplotlib seaborn jupyter</code>, activate, clone repo.",
-      "Load ripple-triggered LFP as numpy array (n_ripples, n_channels, n_time_samples) plus channel info file mapping electrodes to CA1 layers.",
-      "Optionally visualize grand-average CSD: <code>utils.runCSD()</code> and <code>utils.plotCSD()</code> to confirm probe spans CA1 somato-dendritic axis.",
-      "Preprocess pyramidal layer LFP: <code>lfp_input, taxis = ripple_classifier.format_lfp_inputs_to_classifier(pyr_lfp, taxis)</code>. Applies z-scoring, low-pass filtering, and PCA automatically.",
-      "Classify: <code>lm_sink, intermediate, rad_sink = ripple_classifier.predict_ripple_types(lfp_input)</code>. Cross-validate by plotting mean CSD per class."
-    ],
-    "tutorial_output": "Index arrays for Radsink, Intermediate, LMsink ripples. Mean waveforms with 95% CIs per class. CSD profiles per class for cross-validation.",
-    "sample_data": {
-      "text": "Ripple-triggered LFP from one mouse sleep/rest session (64-channel CA1, 1250 Hz) in /data/.",
-      "url": "https://github.com/mcastelli98/Ripple-CSDprof-classifier/tree/main/data"
-    },
-    "code": {
-      "repo_url": "https://github.com/mcastelli98/Ripple-CSDprof-classifier",
-      "platform": "github"
-    },
-    "extra_links": [
-      {
-        "label": "Zenodo data and model archive",
-        "url": "https://zenodo.org/doi/10.5281/zenodo.16995136"
-      },
-      {
-        "label": "Tutorial notebook",
-        "url": "https://github.com/mcastelli98/Ripple-CSDprof-classifier/blob/main/predicting_ripple_types_from_LFP_waveform.ipynb"
-      }
-    ],
-    "related_ids": [
-      "2018-11-21-tsc",
       "2022-02-04-valero-subthreshold-optogenetics",
       "2025-09-04-valero-interneurons-hippocampal-spatial-code"
     ],
@@ -3473,8 +3386,7 @@
     "date": "2025-06-24",
     "doi": "10.1016/j.celrep.2025.115808",
     "paper_url": "https://www.cell.com/cell-reports/fulltext/S2211-1247(25)00579-0",
-    "github_url": "https://github.com/vitorlds/Hipp-LFP-embedding",
-    "website_url": "",
+    "website_url": "https://zenodo.org/doi/10.5281/zenodo.16995136",
     "access_status": "open_access",
     "citation_count": null,
     "category": "electrophysiology",
@@ -3504,31 +3416,31 @@
       "silicon probe",
       "mouse"
     ],
-    "summary": "Lopes-dos-Santos et al. develop a low-dimensional embedding of hippocampal LFP signals recorded along the CA1-to-dentate gyrus axis using PCA followed by Isomap, revealing an anatomical trajectory through hippocampal layers that organizes layer-specific gamma profiles, theta-nested rhythms, and the firing behavior of deep vs. superficial CA1 principal cells and interneurons.",
-    "abstract_long": "Lopes-dos-Santos et al. develop a low-dimensional embedding of LFP waveforms recorded along the CA1-to-DG axis using PCA (applied separately to theta-cycle and sharp-wave waveforms) followed by Isomap. The 2D embedding reveals a smooth anatomical trajectory through hippocampal layers that can be reconstructed across mice using pre-trained models. Within this embedding, layer-specific gamma profiles reflect spatially organized rhythms co-varying with interneuron and principal cell firing motifs. Deep and superficial CA1 principal cells show distinguishable firing behaviors, and interneurons from pyramidal, radiatum, and lacunosum-moleculare layers form separable populations.",
-    "data_acquisition": "LFP along the CA1-to-dentate gyrus axis using silicon probes in freely behaving mice (1250 Hz); mean waveforms of theta cycles and sharp-wave events per anatomical control point; 6 mice",
+    "summary": "Lopes-dos-Santos et al. develop a low-dimensional embedding of hippocampal LFP signals recorded along the CA1-to-dentate gyrus axis, using PCA followed by Isomap. The embedding reveals an anatomical trajectory through hippocampal layers that organizes layer-specific gamma profiles, theta-nested rhythms, and the firing behavior of deep vs. superficial CA1 principal cells and interneurons.",
+    "abstract_long": "Understanding the spatiotemporal organization of hippocampal network activity requires mapping electrophysiological signatures across the CA1-to-dentate gyrus (DG) axis. Lopes-dos-Santos et al. develop a low-dimensional embedding of LFP waveforms recorded along this axis using PCA (applied separately to theta-cycle and sharp-wave waveforms per channel) followed by Isomap (nonlinear dimensionality reduction preserving local neighborhood structure). The resulting 2D embedding reveals a smooth anatomical trajectory through hippocampal layers — from CA1 oriens through pyramidale, radiatum, and lacunosum-moleculare into the DG — that can be consistently reconstructed across mice using pre-trained models. Within this embedding, layer-specific gamma profiles reflect spatially organized rhythms: distinct theta-nested gamma oscillations co-vary with interneuron and principal cell firing motifs specific to each layer. Along the CA1 radial axis, deep and superficial principal cells show distinguishable firing behaviors, and interneurons from the pyramidal, radiatum, and lacunosum-moleculare layers form separable populations. The framework provides a comprehensive electrophysiological map for characterizing hippocampal microcircuits without requiring prior anatomical assignment of each electrode.",
+    "data_acquisition": "LFP recordings along the CA1-to-dentate gyrus axis using silicon probes in freely behaving mice (1250 Hz); mean waveforms of theta cycles and sharp-wave events per anatomical control point across layers",
     "language": "Python",
     "animal": "Mouse",
     "gpu_required": "",
     "difficulty": "intermediate",
     "subjects": {
-      "count": "6 mice",
+      "count": "",
       "strains": "",
       "notes": ""
     },
     "tutorial": "",
-    "tutorial_intro": "The repository provides a Python package (<code>hipp_embedding</code>) with <code>embedding.py</code> and <code>trajectory.py</code>. Pre-trained PCA and Isomap models are included for projecting new sessions without retraining. Input: z-scored mean LFP waveforms aligned to theta cycles and sharp-wave events per channel.",
+    "tutorial_intro": "The repository provides a Python package (<code>hipp_embedding</code>) with two modules: <code>embedding.py</code> (fit and project LFP features onto the low-dimensional space) and <code>trajectory.py</code> (define and interpolate the anatomical trajectory through the embedding). Pre-trained PCA and Isomap models from the original publication are included, so you can project new sessions without retraining. Input data is z-scored mean LFP waveforms aligned to theta cycles and sharp-wave events per recording channel.",
     "tutorial_steps": [
-      "Install: <code>pip install -r requirements.txt</code>. Use exact versions (Python 3.10, numpy 1.23.5, scikit-learn 1.2.2) — saved models may be incompatible with newer scikit-learn.",
-      "Prepare input as z-scored mean LFP waveforms per channel: theta cycles (189 samples, aligned to descending zero-crossing) and sharp-wave events (629 samples, aligned to ripple-band amplitude peak). Store as <code>.npz</code> with keys <code>'theta'</code> and <code>'sw'</code>.",
-      "Project new sessions using pre-trained models: <code>hipp_embedding.embedding.project()</code> with paths to <code>models/pca/</code> and <code>models/iso/</code>.",
-      "Or fit a new embedding from scratch: <code>hipp_embedding.embedding.fit_embedding()</code> with your <code>.npz</code> path, output folder, and optional parameters (default: 4 PCA components per pattern, n_neighbors=15, n_components=2).",
-      "Compute the anatomical trajectory: <code>hipp_embedding.trajectory.interpolate_trajectory(ctrlpts_proj)</code>. See the example notebook for a full worked example with the included data."
+      "Clone the repository and install dependencies into a virtual environment: <code>pip install -r requirements.txt</code>. Use the exact versions specified (Python 3.10, numpy 1.23.5, scikit-learn 1.2.2) — the saved models may be incompatible with newer scikit-learn versions.",
+      "Prepare your input data as z-scored mean LFP waveforms per channel, aligned to two network patterns: theta cycles (189 time samples at 1250 Hz, aligned to the descending zero-crossing of the pyramidal-layer theta cycle) and sharp-wave events (629 time samples, aligned to the ripple-band amplitude peak). Store as a <code>.npz</code> file with keys <code>'theta'</code> and <code>'sw'</code>, shape (n_channels, n_timesamples).",
+      "To use the pre-trained models from the paper, call <code>hipp_embedding.embedding.project()</code> with your waveform data and the paths to the saved PCA and Isomap models in <code>models/pca/</code> and <code>models/iso/</code>. This projects each channel onto the 2D embedding space without refitting.",
+      "To fit a new embedding from scratch on your own data, call <code>hipp_embedding.embedding.fit_embedding()</code>, specifying the input <code>.npz</code> path, output folder, number of PCA components per pattern (default 4 each), and Isomap parameters (default: n_neighbors=15, n_components=2). Fitted models are saved for reuse.",
+      "Compute the anatomical trajectory through the embedding using <code>hipp_embedding.trajectory.interpolate_trajectory()</code>, passing the projected control points (anatomically identified channels per session). The trajectory maps the CA1-to-DG axis as a smooth curve in embedding space. See the example notebook (<code>notebooks/visualising_embedding_trajectory.ipynb</code>) for a full worked example with the included data."
     ],
-    "tutorial_output": "2D embedding coordinates per channel, smooth anatomical trajectory through CA1-to-DG axis, figures mapping gamma profiles and cell-type firing motifs onto the embedding.",
+    "tutorial_output": "2D embedding coordinates per recording channel (or per network event), a smooth anatomical trajectory through the CA1-to-DG axis in embedding space, and figures showing how gamma profiles, theta-nested rhythms, and cell-type firing motifs map onto the embedding — enabling layer and sublayer classification without prior anatomical ground truth.",
     "sample_data": {
-      "text": "Mean theta and sharp-wave waveforms from 6 mice across 13 anatomical control points (trajectory_points.npz) in /data/.",
-      "url": "https://github.com/vitorlds/Hipp-LFP-embedding/tree/v1.0.0/data"
+      "text": "",
+      "url": ""
     },
     "code": {
       "repo_url": "https://github.com/vitorlds/Hipp-LFP-embedding",
@@ -3562,13 +3474,12 @@
     "date": "2026-09-14",
     "doi": "10.1038/s41467-026-77525-w",
     "paper_url": "https://www.nature.com/articles/s41467-026-77525-w",
-    "github_url": "https://github.com/RusakovLab/BRAINCELL",
     "website_url": "https://www.neuroalgebra.net",
     "access_status": "open_access",
     "citation_count": null,
-    "category": "neural-networks",
+    "category": "neural-circuits",
     "categories": [
-      "neural-networks",
+      "neural-circuits",
       "statistical-analysis"
     ],
     "tags": [
@@ -3593,9 +3504,9 @@
       "NeuroML",
       "SWC"
     ],
-    "summary": "BRAINCELL extends the NEURON simulation environment to enable biophysically realistic modelling of neurons and glia with stochastically generated nanoscale structures (dendritic spines, astrocytic processes) and a dynamic, interactive extracellular milieu tracking spatiotemporal ion and signalling-molecule concentrations — revealing outcomes that differ substantially from conventional spineless, static-extracellular models.",
-    "abstract_long": "Biophysical compartmental models have largely lacked nanoscale structures such as dendritic spines and a dynamic extracellular environment. BRAINCELL addresses both by stochastically generating populations of nanoscale morphological elements constrained by empirical statistics, and implementing a dynamic extracellular milieu tracking spatiotemporal ion and neurotransmitter concentrations via mesh-free Inside-Out diffusion calculators and NEURON RxD. Key results: spine populations expand the synaptic input-output dynamic range from 0–40 Hz to 5–90 Hz; extracellular K+ hotspots boost dendritic excitability several-fold; individual interneurons generate extracellular GABA waves reducing pyramidal firing by ~46%; Kir4.1-expressing astrocytes reduce neuronal firing by ~15%; myelinated axon spike propagation fails when oligodendrocyte Kir4.1 is removed. A built-in AI agent supports natural-language modification of MOD/HOC/Python files.",
-    "data_acquisition": "Not applicable — a computational modelling platform; accepts morphological data in SWC, NeuroML, HDF5, and NEURON HOC formats from NeuroMorpho.org, MouseLight, Allen Institute, BlueBrain, and EBRAINS",
+    "summary": "BRAINCELL extends the NEURON simulation environment to enable biophysically realistic modelling of neurons and glia with stochastically generated nanoscale structures (dendritic spines, astrocytic processes) and a dynamic, interactive extracellular milieu that tracks spatiotemporal ion and signalling-molecule concentrations — revealing outcomes that differ substantially from conventional spineless, static-extracellular models.",
+    "abstract_long": "Biophysical compartmental models have largely lacked two features critical for realistic simulation: nanoscale structures such as dendritic spines and thin astrocytic processes (too numerous and variable to reconstruct individually), and a dynamic extracellular environment (traditionally treated as static). BRAINCELL addresses both by (1) stochastically generating populations of nanoscale morphological elements constrained by empirical statistics — for example, populating CA1 pyramidal dendrites with thousands of spines whose head radius, neck length, and neck diameter match STED microscopy measurements — and (2) implementing a dynamic extracellular milieu that tracks spatiotemporal ion (K+, Na+) and neurotransmitter (GABA, glutamate, ATP) concentrations inside and outside cells using mesh-free Inside-Out diffusion calculators and NEURON RxD. Four cell types are supported: neurons, astrocytes, myelinated axon oligodendrocyte units, and microglia. Demonstrated results include: spine populations expanding the synaptic input-output dynamic range from 0–40 Hz to 5–90 Hz; extracellular K+ hotspots boosting dendritic excitability several-fold at low input frequencies; individual interneurons generating extracellular GABA waves that reduce pyramidal cell firing by ~46% via tonic inhibition; Kir4.1-expressing astrocytes suppressing extracellular K+ accumulation and reducing neuronal firing by ~15%; and myelinated axon spike propagation failing when oligodendrocyte Kir4.1 channels are removed. The platform includes a built-in AI agent (Claude/Anthropic) for natural-language modification of MOD, HOC, and Python files without command-line interaction.",
+    "data_acquisition": "Not applicable — a computational modelling platform; accepts morphological data in SWC, NeuroML, HDF5, and NEURON HOC formats from databases including NeuroMorpho.org, MouseLight, Allen Institute, BlueBrain, and EBRAINS",
     "language": "Python (built on NEURON simulator; GUI-based, no coding required for standard workflows)",
     "animal": "Not species-specific; demonstrated on mouse and rat CA1 pyramidal neurons, hippocampal basket cells, and microglial cells",
     "gpu_required": "",
@@ -3606,18 +3517,18 @@
       "notes": ""
     },
     "tutorial": "",
-    "tutorial_intro": "BRAINCELL is downloaded from <a href=\"https://www.neuroalgebra.net\">neuroalgebra.net</a> (free registration required) and installs as a desktop application on Windows, macOS, and Linux. It runs through a point-and-click GUI built on NEURON — no coding required for standard workflows.",
+    "tutorial_intro": "BRAINCELL is downloaded from <a href=\"https://www.neuroalgebra.net\">neuroalgebra.net</a> (free registration required) and installs as a desktop application on Windows, macOS, and Linux. It runs entirely through a point-and-click GUI built on top of NEURON — no command-line or coding required for standard workflows. Users import cell morphologies from standard databases (NeuroMorpho.org, Allen Institute, BlueBrain, etc.) in SWC, NeuroML, or HOC format, then use GUI menus to populate cells with nanoscale structures, configure synaptic inputs, set extracellular parameters, and run and visualize simulations. A headless export mode is available for batch runs on HPC clusters (e.g. the Neuroscience Gateway).",
     "tutorial_steps": [
-      "Download and install BRAINCELL from <a href=\"https://www.neuroalgebra.net/tools\">neuroalgebra.net/tools</a>. Launch the application — it prompts you to choose a cell type (Neuron, Astrocyte, or Microglia) and an input file format (SWC, NeuroML, HOC, or BrainCell Export).",
-      "Import a cell morphology from a local file or database link (NeuroMorpho.org, Allen Institute, BlueBrain). BRAINCELL parses the morphology and displays it in the 3D viewer.",
-      "Populate dendrites with stochastic dendritic spines using the Manager of Spine Seeding: choose dendrites, set maximum spines per section, and select a geometry distribution (uniform, normal, or empirically matched to STED statistics).",
-      "Configure synaptic inputs via the Seed Synapses menu and extracellular ion dynamics via the Extracellular Source interface. For multi-cell configurations, use the Manager of Extra Cells.",
-      "Run the simulation and inspect outputs: membrane voltage heatmaps, somatic voltage traces, firing-frequency curves, and extracellular concentration time courses. Use the built-in AI agent for natural-language modifications to MOD/HOC/Python files."
+      "Download and install BRAINCELL from <a href=\"https://www.neuroalgebra.net/tools\">neuroalgebra.net/tools</a> following the OS-specific instructions. Launch the application — it opens the main BRAINCELL interface which prompts you to choose a cell type (Neuron, Astrocyte, or Microglia) and an input file format (Base Geometry File, BrainCell Export, or Advanced HOC File).",
+      "Import a cell morphology: select SWC or NeuroML format and provide a local file or download from a database link. For neurons, the standard choice is a 3D-reconstructed CA1 pyramidal cell from NeuroMorpho.org. BRAINCELL parses the morphology and displays it in the 3D viewer with soma, dendrites, and axon colored by compartment type.",
+      "Populate dendrites with stochastic dendritic spines using the Manager of Spine Seeding: define the set of dendrites to seed, set the maximum spines per section, and choose a spine geometry distribution (uniform, normal, or empirically matched — the paper uses Tonnesen et al. STED statistics for CA1 spines). BRAINCELL generates the spine population stochastically and displays the result on the 3D cell.",
+      "Configure synaptic inputs via the Seed Synapses menu: specify the number, type (axo-dendritic or axo-spinous), presynaptic firing rate, release probability Pr, and spatial distribution (uniform, linear gradient, or Gaussian along apical dendrites). For extracellular ion dynamics, use the Extracellular Source interface to define a 3D sphere of elevated [K+]o with onset, duration, and concentration.",
+      "Run the simulation and inspect output: BRAINCELL generates membrane voltage heatmaps on the 3D cell, time-course traces, and input-output firing-frequency curves. For multi-cell configurations (neuron + astrocytes, or neuron + basket cell with GABA diffusion), use the Manager of Extra Cells to import and position additional cells, then configure cell-cell interactions via the extracellular diffusion and RxD settings. Use the built-in AI agent for natural-language modifications to MOD/HOC/Python files without editing code directly."
     ],
-    "tutorial_output": "3D animated membrane voltage or ion concentration heatmaps; somatic voltage traces and spike rasters; input-output firing frequency curves; extracellular concentration time courses for K+, GABA, glutamate, and ATP. Results exportable as CSV/HOC files or figures from the GUI.",
+    "tutorial_output": "3D animated membrane voltage or ion concentration heatmaps; somatic voltage traces and spike rasters; input-output firing frequency curves; extracellular concentration time courses for ions and neurotransmitters; spatial snapshots of extracellular GABA, K+, or glutamate waves. Results can be exported as CSV/hoc files for further analysis or as figures directly from the GUI.",
     "sample_data": {
-      "text": "Pre-configured example simulations included in the BRAINCELL installation.",
-      "url": "https://www.neuroalgebra.net/tools"
+      "text": "",
+      "url": ""
     },
     "code": {
       "repo_url": "https://github.com/RusakovLab/BRAINCELL",
@@ -3639,7 +3550,8 @@
     ],
     "related_ids": [
       "2020-01-22-hnn",
-      "2018-11-21-tsc"
+      "2018-11-21-tsc",
+      "2025-12-17-ripple-csd-classifier"
     ],
     "added_date": "2026-09-26",
     "added_by": "manual",
@@ -3654,7 +3566,6 @@
     "date": "2026-04-17",
     "doi": "10.1016/j.isci.2026.115522",
     "paper_url": "https://www.cell.com/iscience/fulltext/S2589-0042(26)00897-7",
-    "github_url": "https://github.com/marccanela/cellrake",
     "website_url": "",
     "access_status": "open_access",
     "citation_count": null,
@@ -3684,30 +3595,30 @@
       "mouse"
     ],
     "summary": "CellRake is a Python package for detecting and counting fluorescently labeled cells in brain section images using a two-step pipeline: blob segmentation with Laplacian of Gaussian filtering, followed by semi-supervised machine learning classification (label spreading + KNN) that requires the user to manually label only ~10 representative blobs per cluster — achieving robust detection across heterogeneous intensity backgrounds where standard thresholding methods fail.",
-    "abstract_long": "Quantifying brain-wide neural activity from fluorescent marker images (cFos, tdTomato) is a bottleneck in systems neuroscience: manual counting is slow and standard thresholding methods (Otsu, Multi-Otsu, Li, Yen) fail in heterogeneous backgrounds. CellRake uses a two-phase workflow: Laplacian of Gaussian segmentation with local Otsu thresholding per candidate blob, followed by semi-supervised classification using k-means clustering, manual labeling of ~10 blobs per cluster, SMOTE oversampling, and KNN label spreading. Separate classifiers are trained per marker. Validated on 153 images from 36 mice (BLA), CellRake outperformed standard thresholding, especially in heterogeneous conditions. Colocalization analysis between multiple markers is also supported.",
+    "abstract_long": "Quantifying brain-wide neural activity from fluorescent marker images (cFos, tdTomato, or other activity reporters) is a bottleneck in systems neuroscience: manual counting is slow and unreliable at scale, while standard thresholding methods (Otsu, Multi-Otsu, Li, Yen) fail in images with heterogeneous backgrounds. CellRake addresses this with a two-phase workflow. First, segmentation: a Laplacian of Gaussian (LoG) filter detects blob-like structures as seeds; for each candidate, a circular ROI is extracted and Otsu's method applied locally to account for background heterogeneity; morphological operations clean up the result. Second, classification: 22 morphological and intensity features are extracted per candidate blob; k-means clustering (default 10 clusters) groups blobs for stratified labeling; the user manually labels ~10 blobs per cluster as positive/negative; SMOTE oversamples the minority class; and a KNN-based label spreading classifier propagates labels across the full dataset. Two separate random forest classifiers are trained — one per marker (cFos and tdTomato in the paper). CellRake was validated on a benchmark of 153 images from 36 mice (BLA region) and outperformed standard thresholding methods, especially in heterogeneous background conditions. It also supports colocalization analysis between multiple fluorescent markers.",
     "data_acquisition": "Fluorescence microscopy images of brain sections with fluorescent markers (tdTomato, cFos); grayscale images per channel per brain region",
     "language": "Python",
     "animal": "Not species-specific; demonstrated in mouse brain sections",
     "gpu_required": "",
     "difficulty": "beginner",
     "subjects": {
-      "count": "153 images from 36 mice",
+      "count": "",
       "strains": "",
       "notes": ""
     },
     "tutorial": "",
-    "tutorial_intro": "CellRake is installed via pip and works on grayscale fluorescence microscopy images. The workflow has two stages: training a classifier on a small labeled subset, then applying it to new images. No GPU required. Detailed Jupyter notebook tutorials are in the <code>examples/</code> folder.",
+    "tutorial_intro": "CellRake is installed via pip and works on grayscale fluorescence microscopy images. The workflow has two stages: training a classifier on a small labeled subset of your images, then applying it to new images. A GPU is not required. Detailed Jupyter notebook tutorials are provided in the <code>examples/</code> folder of the repository.",
     "tutorial_steps": [
-      "Install in a conda environment: <code>conda create --name cellrake python=3.10 && conda activate cellrake && pip install cellrake</code>.",
-      "Load your grayscale fluorescence images (one channel per marker). CellRake runs segmentation automatically — Laplacian of Gaussian detects blob candidates and local Otsu thresholding isolates each from its local background.",
-      "Train a classifier: CellRake clusters blobs with k-means (default 10 clusters) and asks you to manually label ~10 blobs per cluster as positive (true cell) or negative (artifact). Train one classifier per fluorescent marker.",
-      "CellRake applies SMOTE and KNN-based label spreading to propagate your labels across all blobs, producing a trained classifier for your marker and tissue type.",
-      "Apply the trained classifier to new images to get per-image cell counts. Use CellRake's built-in colocalization tools for cells positive for multiple markers."
+      "Install CellRake in a dedicated conda environment: <code>conda create --name cellrake python=3.10 && conda activate cellrake && pip install cellrake</code>.",
+      "Load your grayscale fluorescence images (one channel per marker). CellRake will run the segmentation phase automatically — the Laplacian of Gaussian filter detects blob candidates and local Otsu thresholding isolates each one from its local background.",
+      "Train a classifier on your data: CellRake clusters the segmented blobs with k-means (default 10 clusters) and asks you to manually label ~10 representative blobs per cluster as positive (true cell) or negative (artifact/background). This takes a few minutes and replaces labeling hundreds of individual cells.",
+      "CellRake applies SMOTE to balance the labeled dataset, then uses KNN-based label spreading to propagate your labels across all segmented blobs — producing a trained classifier for your specific marker and tissue. Train a separate classifier for each fluorescent marker (e.g. one for cFos, one for tdTomato).",
+      "Apply the trained classifier to new, unlabeled images to get per-image cell counts. For colocalization analysis (cells positive for both markers), CellRake provides built-in tools to compare detections across channels."
     ],
-    "tutorial_output": "Per-image counts of positive cells per fluorescent marker; colocalization counts for multiply-labeled cells; classified blob tables with features and predicted labels — ready for downstream statistical analysis.",
+    "tutorial_output": "Per-image counts of positive cells per fluorescent marker; colocalization counts for cells expressing multiple markers simultaneously; classified blob tables with per-blob features and predicted labels — ready for downstream statistical analysis (e.g. generalized linear models relating regional cell counts to behavioral responses, as done in the paper).",
     "sample_data": {
-      "text": "All data used in the paper are available on Zenodo.",
-      "url": "https://doi.org/10.5281/zenodo.19002677"
+      "text": "",
+      "url": ""
     },
     "code": {
       "repo_url": "https://github.com/marccanela/cellrake",
@@ -3719,7 +3630,7 @@
         "url": "https://github.com/marccanela/cellrake/tree/master/examples"
       },
       {
-        "label": "CellRake Zenodo archive",
+        "label": "Data repository (Zenodo)",
         "url": "https://doi.org/10.5281/zenodo.19002677"
       }
     ],
@@ -3728,6 +3639,420 @@
       "2018-09-26-stardist"
     ],
     "added_date": "2026-09-26",
+    "added_by": "manual",
+    "verified": true
+  },
+  {
+    "id": "2025-10-01-ripple-csd-classifier",
+    "title": "Hippocampal ripple diversity organizes neuronal reactivation dynamics in the offline brain",
+    "authors": "Castelli M., Lopes-dos-Santos V., Gava G.P., Lambiotte R., Dupret D.",
+    "journal": "Neuron",
+    "year": 2025,
+    "date": "2025-12-17",
+    "doi": "10.1016/j.neuron.2025.09.012",
+    "paper_url": "https://www.cell.com/neuron/fulltext/S0896-6273(25)00700-7",
+    "website_url": "https://zenodo.org/doi/10.5281/zenodo.16995136",
+    "access_status": "open_access",
+    "citation_count": null,
+    "category": "electrophysiology",
+    "categories": [
+      "electrophysiology"
+    ],
+    "tags": [
+      "sharp-wave ripples",
+      "hippocampus",
+      "CA1",
+      "current source density",
+      "local field potential",
+      "LDA",
+      "linear discriminant analysis",
+      "laminar profile",
+      "memory consolidation",
+      "memory reactivation",
+      "silicon probe",
+      "ripple classification",
+      "pyramidal layer",
+      "lacunosum moleculare",
+      "radiatum",
+      "sleep",
+      "coactivity",
+      "Python",
+      "scikit-learn"
+    ],
+    "summary": "Castelli, Lopes-dos-Santos et al. show that CA1 hippocampal ripples divide into two laminar types — Radsink (current sink in stratum radiatum) and LMsink (sink in lacunosum-moleculare) — which recruit different neuronal populations and support parallel reactivation channels: Radsink ripples stably reactivate recent waking experiences, while LMsink ripples gradually drift from prior to recent representations. The accompanying classifier infers ripple type from the CA1 pyramidal layer LFP alone, requiring no CSD recording.",
+    "abstract_long": "Hippocampal ripples are transient high-frequency oscillations (100–250 Hz) during sleep/rest that reactivate waking coactivity patterns, but whether this reactivation is uniform across ripple events was unknown. By profiling individual ripples using laminar CSD in mouse CA1 during sleep/rest, Castelli et al. identified two ripple types defined by the location of the dominant current sink: Radsink ripples (sink in stratum radiatum, reflecting CA3-to-CA1 input) and LMsink ripples (sink in stratum lacunosum-moleculare, with a double-sink profile where the LM sink precedes the ripple peak by ~17 ms). Radsink ripples integrate both superficial and deep CA1 principal cells into denser, higher-dimensional coactivity motifs that stably and persistently reactivate recent waking experiences over hours. LMsink ripples primarily recruit deep-sublayer CA1 cells into sparser, lower-dimensional motifs that initially reactivate prior representations and then gradually drift to incorporate recent ones. This ripple-by-ripple diversity — validated across 38 sleep/rest sessions from 5 mice — supports parallel and complementary reactivation channels for integrating new memories while updating prior representations. A pretrained linear discriminant analysis (LDA) classifier enables ripple-type inference from pyramidal layer LFP waveforms alone, enabling application to existing datasets without CSD recordings.",
+    "data_acquisition": "LFP signals from 64-channel silicon probes spanning the CA1 somato-dendritic axis (sampled at 1250 Hz), from mouse sleep/rest sessions; ripple-aligned LFP traces per channel; 38 sleep/rest sessions from 5 mice",
+    "language": "Python",
+    "animal": "Mouse",
+    "gpu_required": "",
+    "difficulty": "intermediate",
+    "subjects": {
+      "count": "",
+      "strains": "",
+      "notes": ""
+    },
+    "tutorial": "",
+    "tutorial_intro": "The classifier is distributed as a Python package (<code>ripple_classifier</code>) with a Jupyter notebook tutorial. It requires only the LFP signal from the CA1 pyramidal layer — no CSD recording needed for inference. Example data (ripple-triggered LFP from one mouse sleep/rest session, 64-channel silicon probe, 1250 Hz) is included in the repository.",
+    "tutorial_steps": [
+      "Set up the environment: <code>conda create --name ripple_env python=3.10 numpy pandas scipy scikit-learn matplotlib seaborn jupyter</code>, activate it, and clone the repository.",
+      "Load your ripple-triggered LFP data as a numpy array of shape (n_ripples, n_channels, n_time_samples), plus a channel info file mapping electrode positions to CA1 layers. The example session data in <code>/data/</code> can be used to test the pipeline first.",
+      "Optionally visualize the grand-average CSD profile using <code>utils.runCSD()</code> and <code>utils.plotCSD()</code> to confirm that your probe spans the CA1 somato-dendritic axis and that layer assignments are correct. CSD is computed as the second spatial derivative of the LFP across channels.",
+      "Extract pyramidal layer LFP traces and preprocess for classifier input: <code>lfp_input, taxis = ripple_classifier.format_lfp_inputs_to_classifier(pyr_lfp, taxis)</code>. This applies z-scoring, low-pass filtering, and PCA dimensionality reduction automatically.",
+      "Classify ripples: <code>lm_sink, intermediate, rad_sink = ripple_classifier.predict_ripple_types(lfp_input)</code>. Cross-validate predictions by computing and plotting the mean CSD for each predicted class to verify that current sinks appear in the expected layers (radiatum for Radsink, lacunosum-moleculare for LMsink)."
+    ],
+    "tutorial_output": "Index arrays identifying each ripple as Radsink, Intermediate, or LMsink based on the pyramidal layer LFP waveform. Mean ripple waveforms with 95% confidence intervals per class. CSD laminar profiles per predicted class for cross-validation.",
+    "sample_data": {
+      "text": "",
+      "url": ""
+    },
+    "code": {
+      "repo_url": "https://github.com/mcastelli98/Ripple-CSDprof-classifier",
+      "platform": "github"
+    },
+    "extra_links": [
+      {
+        "label": "Zenodo data and model archive",
+        "url": "https://zenodo.org/doi/10.5281/zenodo.16995136"
+      },
+      {
+        "label": "Tutorial notebook",
+        "url": "https://github.com/mcastelli98/Ripple-CSDprof-classifier/blob/main/predicting_ripple_types_from_LFP_waveform.ipynb"
+      }
+    ],
+    "related_ids": [
+      "2018-11-21-tsc",
+      "2022-02-04-valero-subthreshold-optogenetics",
+      "2025-09-04-valero-interneurons-hippocampal-spatial-code"
+    ],
+    "added_date": "2026-09-26",
+    "added_by": "manual",
+    "verified": true
+  },
+  {
+    "id": "2026-02-02-deepunitmatch",
+    "title": "DeepUnitMatch: tracking neurons across days in electrophysiology using Deep Neural Networks",
+    "authors": "Agarwal S., Qiu W., Harris K.D., van Beest E., Bimbard C.",
+    "journal": "bioRxiv (preprint)",
+    "year": 2026,
+    "date": "2026-02-02",
+    "doi": "10.64898/2026.01.30.702777",
+    "paper_url": "https://www.biorxiv.org/content/10.64898/2026.01.30.702777v1.full",
+    "website_url": "",
+    "access_status": "open_access",
+    "citation_count": null,
+    "category": "electrophysiology",
+    "categories": [
+      "electrophysiology",
+      "neural-networks"
+    ],
+    "tags": [
+      "neuron tracking",
+      "cell tracking across days",
+      "UnitMatch",
+      "waveform similarity",
+      "deep learning",
+      "autoencoder",
+      "contrastive learning",
+      "convolutional neural network",
+      "Neuropixels",
+      "chronic recordings",
+      "spike sorting",
+      "Kilosort",
+      "SpikeInterface",
+      "split-unit merging",
+      "representational drift"
+    ],
+    "summary": "DeepUnitMatch tracks the identity of individual neurons across separate electrophysiology recording sessions (days to weeks apart) using only their spike waveforms — not their spiking patterns — by replacing UnitMatch's hand-engineered waveform-similarity features with a deep neural network (trained via autoencoding plus contrastive learning), finding more correct matches than UnitMatch while staying accurate even across long time gaps.",
+    "abstract_long": "Tracking the same single neurons across multiple recording sessions is essential for studying neural processes like learning and memory that unfold over days, but doing so from spike waveforms alone (without relying on the neurons' functional/spiking properties, which would risk circularity for many scientific questions) has previously depended on human-engineered similarity features, as in the current best method, UnitMatch. DeepUnitMatch keeps UnitMatch's overall pipeline (waveform extraction, similarity computation, drift correction, Naive Bayes-based match probability, and cross-session tracking) but replaces its engineered similarity features with a deep convolutional neural network. For each putative neuron, a waveform \"snippet\" (the 30 channels around its peak-amplitude channel) is passed through a network trained in two stages: first as an autoencoder (to learn a general, compressed 256-dimensional representation of spike waveforms by reconstructing them), then fine-tuned with a contrastive loss so that waveforms from the same neuron (across the two halves of a recording) get similar representations while waveforms from different neurons get dissimilar ones. The resulting network representations capture known waveform properties like spike duration and spatial decay, and the cosine similarity between them is combined with each neuron's drift-corrected position to identify matches across sessions. Using inter-spike-interval histogram correlation as an independent, held-out functional fingerprint to validate matches (not used during matching itself), DeepUnitMatch outperformed UnitMatch on Neuropixels 2.0 recordings from 18 chronically implanted mice: it achieved higher AUC when the number of matches was fixed to UnitMatch's count, and found ~40% more matches on average while maintaining similar accuracy when each algorithm set its own threshold — indicating that the extra matches were real neurons that UnitMatch had missed, not false positives. This advantage held across different numbers of days between recording sessions, including gaps of more than 100 days. Because it is built directly into the existing UnitMatch pipeline (and is compatible with SpikeInterface), DeepUnitMatch requires no changes to waveform file formats and can also be used to merge units mistakenly split by the upstream spike-sorting algorithm.",
+    "data_acquisition": "Chronic high-density extracellular electrophysiology recordings from 18 mice implanted with Neuropixels 2.0 probes, spike-sorted with Kilosort, with neurons tracked across recording sessions spanning days to weeks",
+    "language": "Python (UnitMatchPy package, pip-installable, built on PyTorch)",
+    "animal": "Mouse",
+    "gpu_required": "Recommended (deep convolutional network training for waveform feature extraction)",
+    "difficulty": "advanced",
+    "subjects": {
+      "count": "",
+      "strains": "",
+      "notes": ""
+    },
+    "tutorial": "",
+    "tutorial_intro": "DeepUnitMatch is distributed as part of the UnitMatchPy package, so it uses the same inputs as UnitMatch: spike-sorted waveform data (e.g., from Kilosort via SpikeInterface) from two or more recording sessions you want to match neurons across, with no changes required to your existing waveform file format.",
+    "tutorial_steps": [
+      "Install with <code>pip install UnitMatchPy</code> (PyTorch required for the deep-learning waveform similarity module; GPU recommended).",
+      "Spike-sort each recording session independently (e.g., with Kilosort) and, for each well-isolated single unit, extract its average waveform snippet (30 channels around the peak-amplitude channel) from each half of the recording — the same preprocessing step UnitMatch uses.",
+      "Pass the waveform snippets through DeepUnitMatch's pretrained convolutional encoder (autoencoder-pretrained, then contrastively fine-tuned) to obtain a 256-dimensional representation per neuron, and compute the pairwise cosine similarity matrix across all neurons from all sessions.",
+      "Combine the similarity matrix with drift-corrected spatial position (Euclidean distance between neurons' probe positions, corrected using an initial pass of putative matches) to find putative matches, then fit the Naive Bayes classifier over these to obtain a match probability for every pair of neurons across sessions.",
+      "Use directional and conflict filters (requiring mutual high match probability, and resolving one-to-many matches by keeping only the best-scoring pair) to obtain the final set of cross-session matches, then optionally run UnitMatch's tracking module to assign each tracked neuron a single consistent identity across all recordings — or use the same similarity scores within a session to detect and merge spike-sorting \"split units.\""
+    ],
+    "tutorial_output": "A match-probability matrix between neurons recorded in different sessions, a filtered set of final cross-session matches, and (optionally) unique identification numbers assigning a consistent identity to each neuron tracked across all provided recordings — usable directly for longitudinal analyses of the same neurons' activity over days to weeks.",
+    "sample_data": {
+      "text": "Part of the underlying chronic Neuropixels 2.0 dataset (from the original UnitMatch paper) is already publicly available; the remainder is planned for release upon publication.",
+      "url": "https://doi.org/10.6084/m9.figshare.24305758.v1"
+    },
+    "code": {
+      "repo_url": "https://github.com/EnnyvanBeest/UnitMatch/tree/main/UnitMatchPy",
+      "platform": "github"
+    },
+    "extra_links": [
+      {
+        "label": "UnitMatch main repository (DeepUnitMatch is distributed within it)",
+        "url": "https://github.com/EnnyvanBeest/UnitMatch"
+      },
+      {
+        "label": "UnitMatchPy on PyPI",
+        "url": "https://pypi.org/project/UnitMatchPy/"
+      },
+      {
+        "label": "van Beest et al. 2025, original UnitMatch paper (Nat. Methods)",
+        "url": "https://doi.org/10.1038/s41592-024-02593-7"
+      }
+    ],
+    "related_ids": [
+      "2024-04-08-kilosort4",
+      "2020-11-10-spikeinterface"
+    ],
+    "added_date": "2026-12-08",
+    "added_by": "manual",
+    "verified": true
+  },
+  {
+    "id": "2026-11-16-c3po",
+    "title": "Learning predictive latent structure from unclustered neural spike trains",
+    "authors": "Bray S.R., Kay K., Li C.J., Denovellis E.L., Comrie A.E., Joshi A., Sun X., Kaplan A.D., Eden U.T., Frank L.M.",
+    "journal": "bioRxiv (preprint)",
+    "year": 2026,
+    "date": "2026-11-16",
+    "doi": "10.64898/2026.11.13.766468",
+    "paper_url": "https://www.biorxiv.org/content/10.64898/2026.11.13.766468v1.full",
+    "website_url": "",
+    "access_status": "open_access",
+    "citation_count": null,
+    "category": "electrophysiology",
+    "categories": [
+      "electrophysiology",
+      "neural-networks",
+      "statistical-analysis"
+    ],
+    "tags": [
+      "clusterless decoding",
+      "point process",
+      "spike sorting-free",
+      "contrastive learning",
+      "latent variable model",
+      "contrastive predictive coding",
+      "noise contrastive estimation",
+      "WaveNet",
+      "hippocampus",
+      "entorhinal cortex",
+      "prefrontal cortex",
+      "theta phase precession",
+      "sharp-wave ripples",
+      "replay",
+      "Spyglass",
+      "DANDI",
+      "real-time decoding"
+    ],
+    "summary": "C3PO (Contrastive Prediction of Point-Process Observations) is an unsupervised method that learns an interpretable, predictive latent representation directly from raw, unclustered (unsorted) electrophysiology spike events — recovering known behavioral and internal-state variables (position, head direction, proprioception, motivation) without spike sorting or time-binning, and letting individual neurons be mapped directly onto the discovered population-level features.",
+    "abstract_long": "Most methods for extracting low-dimensional latent structure from neural population activity (PCA, GPFA, jPCA, LFADS, CEBRA, and similar) require spikes to first be sorted into single units and binned or smoothed in time, which discards information, limits temporal resolution, and is especially costly for high-density, many-electrode probes. C3PO instead models the raw marked point process directly: each detected spike event is represented by its inter-spike interval and a low-dimensional \"mark\" embedding of its waveform features (learned by a neural network), and a causal WaveNet-style dilated convolutional network integrates the history of these embedded events into a \"context\" vector that predicts the instantaneous firing rate of future spikes. Training uses a contrastive objective adapted from Noise Contrastive Estimation/InfoNCE, which avoids the intractable likelihood normalization that point-process models usually require, by having the model distinguish each true next spike event from randomly sampled negative events. Because context and waveform-mark embeddings share a single predictive space, each neuron's mean embedding gives a direct, interpretable mapping between the learned population-level context and that neuron's own tuning, and directions in context space can be read out as neural assemblies. Without any behavioral annotation during training, C3PO recovered latent structure matching known generative variables across a wide range of datasets: periodic phase in a synthetic benchmark; movement direction and biomechanical variables from macaque S1; theta phase, head direction, and spatial position (including grid-like structure) from rat medial entorhinal cortex; theta-locked \"replay\" sequences compressed into milliseconds during hippocampal sharp-wave ripples; and, in rat medial prefrontal cortex during a foraging task, both fast trial-progression dynamics and a slow, previously uncharacterized internal \"motivation\" state preceding task disengagement, which was differentially expressed by putative excitatory versus inhibitory neurons. The authors also built an automated pipeline that trained C3PO models (with default settings, no manual tuning) on 51 public high-density recordings pulled directly from the DANDI archive, recovering sensible structure in every dataset tested — including human BCI finger-movement signals, macaque interval-timing dynamics, and mouse visual-cortex responses to electrical microstimulation — demonstrating that C3PO works as a scalable, largely parameter-free discovery tool across species, brain regions, and probe types, with routes to real-time and brain-computer-interface applications given that it never requires an explicit spike-sorting step.",
+    "data_acquisition": "High-density extracellular electrophysiology spike waveform events (unclustered/unsorted, i.e. no spike-sorting step) from tetrode and polymer-probe/Neuropixels recordings across multiple species and brain regions (rat hippocampal CA1 and medial entorhinal cortex, rat medial prefrontal cortex, macaque S1 and dorsomedial frontal cortex, mouse visual cortex, human posterior parietal cortex), plus a synthetic benchmark dataset",
+    "language": "Python (c3po-neuro pip package; Spyglass integration via spyglass_c3po; Google Colab notebook provided for cloud training)",
+    "animal": "Rat; macaque (nonhuman primate); mouse; human",
+    "gpu_required": "Recommended (reported ~7.5 minutes of training per million spike events on an NVIDIA A100 GPU)",
+    "difficulty": "advanced",
+    "subjects": {
+      "count": "",
+      "strains": "",
+      "notes": ""
+    },
+    "tutorial": "",
+    "tutorial_intro": "C3PO is distributed as the pip-installable c3po-neuro package and includes a command-line interface that can pull spike data directly from NWB files on the DANDI archive, so you can try the full pipeline on public data without writing a custom loader, or point it at your own extracellular recording (sorted or unsorted) once it is in a compatible format.",
+    "tutorial_steps": [
+      "Install with <code>pip install c3po-neuro</code> (GPU + PyTorch/CUDA recommended for anything beyond small test recordings), or use the provided Google Colab notebook to train on cloud compute without a local install.",
+      "Prepare your spike data as a sequence of waveform-feature events (e.g., peak amplitude per electrode channel) together with their inter-spike intervals — this can come from fully unsorted (\"clusterless\") threshold-crossing events, already spike-sorted units, or a hybrid of both.",
+      "For a quick start on public data, use the DANDI command-line interface: point it at a Dandiset identifier and NWB asset path, and C3PO will stream the recording, build a default-architecture model (mark embedding network + WaveNet-style context encoder), and train it with the contrastive point-process objective.",
+      "Inspect the learned context vector by projecting it onto its leading principal components — these typically organize by known generative variables (e.g., position, head direction, theta phase, task stage) even though no behavioral labels were used during training.",
+      "Link population-level structure back to single neurons by examining each neuron's mean waveform-mark embedding and its projection onto context directions of interest, which quantifies that neuron's participation in a given latent feature or neural assembly; optionally fit a simple downstream decoder (e.g., linear or multinomial logistic regression) from context to a behavioral variable to benchmark decoding accuracy."
+    ],
+    "tutorial_output": "A trained context model producing, for any new spike sequence, a continuous, millisecond-resolution latent \"context\" trajectory (no binning required) that can be decomposed via PCA into interpretable components tied to behavioral or internal-state variables, plus a signed per-neuron embedding that maps every recorded unit — sorted or unsorted — onto those same latent dimensions for single-neuron interpretation.",
+    "sample_data": {
+      "text": "The paper's automated DANDI-archive pipeline screened for public NWB recordings with at least 50 sorted units and 15 minutes of data, identifying 51 eligible datasets across species and brain regions; trained models and example datasets (including the synthetic toy dataset and the macaque S1, rat MEC, mPFC and CA1 recordings analyzed in the paper) are shared via a Hugging Face dataset repository and the DANDI Archive.",
+      "url": "https://huggingface.co/datasets/samuelbray32/c3po_publication"
+    },
+    "code": {
+      "repo_url": "https://github.com/samuelbray32/c3po",
+      "platform": "github"
+    },
+    "extra_links": [
+      {
+        "label": "Spyglass integration (spyglass_c3po)",
+        "url": "https://github.com/samuelbray32/spyglass_c3po"
+      },
+      {
+        "label": "Analysis/figure reproduction code + Docker environment",
+        "url": "https://github.com/samuelbray32/c3po_publication"
+      },
+      {
+        "label": "Google Colab tutorial (cloud training, no local install)",
+        "url": "https://colab.research.google.com/github/samuelbray32/c3po/blob/main/tutorial/c3po_dandi_colab.ipynb"
+      }
+    ],
+    "related_ids": [],
+    "added_date": "2026-12-08",
+    "added_by": "manual",
+    "verified": true
+  },
+  {
+    "id": "2026-11-24-unified-cebra",
+    "title": "Unified CEBRA learns shared neural latents across recordings to map single-neuron contributions to population codes",
+    "authors": "Benquet C., Mirzaei H., Schneider S., Mathis M.W.",
+    "journal": "bioRxiv (preprint)",
+    "year": 2026,
+    "date": "2026-11-24",
+    "doi": "10.64898/2026.11.18.767506",
+    "paper_url": "https://www.biorxiv.org/content/10.64898/2026.11.18.767506v2.full",
+    "website_url": "https://cebra.ai",
+    "access_status": "open_access",
+    "citation_count": null,
+    "category": "neural-networks",
+    "categories": [
+      "neural-networks",
+      "statistical-analysis"
+    ],
+    "tags": [
+      "contrastive learning",
+      "self-supervised learning",
+      "latent embedding",
+      "representation learning",
+      "multi-session alignment",
+      "neural decoding",
+      "single-neuron attribution",
+      "population coding",
+      "cross-session pooling",
+      "label-guided alignment",
+      "hippocampus",
+      "visual cortex",
+      "sensorimotor cortex",
+      "PyTorch",
+      "CEBRA"
+    ],
+    "summary": "Unified CEBRA extends the CEBRA framework to train a single encoder across many recording sessions that don't share any neurons, by aligning them through a shared auxiliary label (behavior, time, or a stimulus feature) rather than a common neuron identity — making it possible to pool thousands of neurons across sessions/animals into one embedding and then attribute each neuron's individual contribution to the resulting population code.",
+    "abstract_long": "Most single recordings sample only a small fraction of the neurons involved in a computation, and pooling many recordings could reveal how rare or sparsely-sampled cell types (such as molecularly defined interneuron classes) contribute to population codes — but because each session records a different set of neurons, their contributions can't be directly compared. Unified CEBRA solves this by introducing a label-guided sampling scheme for CEBRA's contrastive (InfoNCE) training: at each timepoint, every session contributes its neural activity at the matched value of a shared auxiliary variable (e.g., behavior, trial time, or a stimulus feature), and these matched activities from different sessions are concatenated into a single pseudo-population that is embedded with one shared encoder — preserving the same identifiability guarantees as standard CEBRA. Because the model is built this way, the encoder's Jacobian can be chained with a linear readout to produce a signed, run-invariant neuron-to-feature attribution map, assigning every pooled neuron a score for how much it contributes to a given decoded feature. Across benchmark datasets (the Neural Latent Benchmark, multi-session primate reaching data, a linear-track rat hippocampus dataset, and mouse two-photon visual cortex recordings from the Allen Brain Observatory), Unified CEBRA retained or improved behavioral decoding accuracy compared with single- or multi-session CEBRA embeddings and matched or exceeded a larger multi-session transformer baseline (POYO), while training in a fraction of the compute. The approach also geometrically disentangles different behavioral variables (e.g., position versus running direction) into separable subspaces, tolerates highly uneven behavioral coverage across sessions (robust down to ~42% overlap), and — when applied to 2,924 excitatory and inhibitory neurons pooled across 234 sessions and 149 mice viewing a natural movie — identified feature-specific neurons whose contribution to decoding a given visual feature exceeded what would be predicted from their tuning alone, with the most important neurons tending to be both strongly tuned and more reliable/less coupled to co-recorded neurons.",
+    "data_acquisition": "Not applicable — a general-purpose method for aligning and pooling neural recordings that share no neurons (different sessions, animals or even species), validated on primate/mouse sensorimotor cortex, rat hippocampus, and mouse visual cortex two-photon datasets",
+    "language": "Python",
+    "animal": "Mouse; rat; macaque (nonhuman primate)",
+    "gpu_required": "Recommended (training reported as ~0.3 GPU-hours for 99 pooled sessions / 9,725 neurons)",
+    "difficulty": "advanced",
+    "subjects": {
+      "count": "",
+      "strains": "",
+      "notes": ""
+    },
+    "tutorial": "",
+    "tutorial_intro": "Unified CEBRA is implemented as an extension of the standard CEBRA package (version 0.6.1 onward), so it shares the same installation and basic API — the main difference is in how you prepare and pass in data from multiple sessions that don't share neurons.",
+    "tutorial_steps": [
+      "Install or upgrade CEBRA with <code>pip install --upgrade cebra</code> (version 0.6.1+) and make sure PyTorch/CUDA is set up if you want GPU training.",
+      "For each session, prepare its neural activity array (timepoints x neurons-in-that-session) together with the same shared auxiliary variable (for example, behavior, trial time, or a stimulus-derived feature) sampled at matching timepoints across all sessions — this shared label is what lets sessions with completely different neurons be pooled.",
+      "Fit a single Unified CEBRA encoder across all sessions by passing the list of per-session neural arrays together with their aligned auxiliary labels; internally, the model samples reference, positive and negative examples across sessions by matching on label similarity rather than within a single session, as in standard CEBRA.",
+      "After training, decode behavior from the pooled embedding as usual, and separately compute the signed neuron-to-feature attribution map (chaining the encoder's Jacobian with a linear readout) to rank which neurons, across all pooled sessions, contribute most to a given decoded feature.",
+      "To test robustness, you can hold out subsets of neurons or sessions, or restrict behavioral coverage per session, to check how much decoding degrades under partial sampling — the paper reports usable performance down to roughly 42% behavioral overlap between sessions."
+    ],
+    "tutorial_output": "A single shared latent embedding spanning all pooled sessions/neurons, used for standard CEBRA-style behavioral decoding and cross-session consistency checks, plus a per-neuron, per-feature attribution map that places every recorded neuron — regardless of which session it came from — on a common scale for how much it contributes to the population's encoding of a chosen behavioral or stimulus feature.",
+    "sample_data": {
+      "text": "Benchmarks draw on several public datasets — the Neural Latent Benchmark (NLB) suite, the Perich multi-session primate reaching dataset, a rat hippocampus linear-track dataset (CRCNS hc-11), and the Allen Brain Observatory two-photon visual coding dataset.",
+      "url": "https://neurolatents.github.io/datasets"
+    },
+    "code": {
+      "repo_url": "https://github.com/AdaptiveMotorControlLab/CEBRA",
+      "platform": "github"
+    },
+    "extra_links": [
+      {
+        "label": "CEBRA documentation and demos",
+        "url": "https://cebra.ai/docs/demos.html"
+      }
+    ],
+    "related_ids": [
+      "2023-05-03-cebra"
+    ],
+    "added_date": "2026-12-08",
+    "added_by": "manual",
+    "verified": true
+  },
+  {
+    "id": "2026-12-01-slay",
+    "title": "SLAy-ing oversplitting errors in high-density electrophysiology spike sorting",
+    "authors": "Koukuntla S., DeWeese T., Cheng A., Mildren R., Lawrence A., Graves A.R., Cullen K.E., Colonell J., Harris T.D., Charles A.S.",
+    "journal": "Nature Methods",
+    "year": 2026,
+    "date": "2026-12-01",
+    "doi": "10.1038/s41592-026-03311-7",
+    "paper_url": "https://www.nature.com/articles/s41592-026-03311-7",
+    "website_url": "",
+    "access_status": "open_access",
+    "citation_count": null,
+    "category": "electrophysiology",
+    "categories": [
+      "electrophysiology",
+      "neural-networks"
+    ],
+    "tags": [
+      "spike sorting",
+      "oversplitting",
+      "unit merging",
+      "template matching",
+      "autoencoder",
+      "waveform similarity",
+      "cross-correlogram",
+      "earth mover's distance",
+      "refractory period violations",
+      "high-density electrophysiology",
+      "Neuropixels",
+      "Kilosort",
+      "SpikeInterface",
+      "automated curation",
+      "spike-sorting curation"
+    ],
+    "summary": "SLAy (Spike-sorting Lapse Amelioration System) is an automated algorithm that corrects oversplitting errors left behind by template-matching spike sorters (like Kilosort), using a neural-network-based waveform similarity metric plus a cross-correlogram shape metric to decide which sorted units should be merged — recovering ~97% of the merges human curators would identify by hand, while curators agree with ~90% of SLAy's own merge suggestions.",
+    "abstract_long": "High-density electrophysiology probes such as Neuropixels record hundreds of neurons simultaneously, but automated spike sorters systematically \"oversplit\" spikes from single ground-truth neurons into multiple detected units — errors that conventionally require slow, subjective manual curation to fix. SLAy addresses this by training a small autoencoder (per dataset) that learns a 15-dimensional nonlinear latent representation of localized spike waveform snippets, which is used to compute a waveform-similarity metric that is more robust to drift, bursting, and spatial decay than classical L2-distance or PCA-based measures. This similarity metric is combined with a cross-correlogram (CCG) structure metric — computed as the earth-mover's distance between the observed CCG and a uniform distribution — and a refractory-period-violation penalty, into a single weighted merge-decision score. SLAy also introduces a procedure for automatically tuning its own parameters: it injects four realistic classes of simulated oversplitting (amplitude-based, burst-based, drift-based, and random) into real sorted recordings, then selects parameters via a knee-finding procedure on the resulting recall-versus-extraneous-merging curve, removing the need for manual parameter adjustment. Across four Neuropixels datasets (mouse hippocampus, rat insula, macaque midbrain, and macaque motor/premotor cortex) sorted with both Kilosort2.5 and Kilosort4, SLAy recovers ~97% of merges independently identified by human curators, and curators agree with ~90% of SLAy's suggested merges — substantially outperforming an existing similarity-correlogram merging algorithm available in SpikeInterface, even after that algorithm was given the same automatic parameter-tuning treatment. SLAy also identified valid merges that human curators initially missed. Ablation experiments confirmed that the gains come specifically from the nonlinear autoencoder features: versions of SLAy using L2 waveform distance or PCA features in their place showed noticeably lower agreement with human curators. The authors frame SLAy as a critical building block for fully automated spike-sorting curation pipelines, alongside existing automated unit-quality-labeling tools, as ephys recordings keep growing in scale.",
+    "data_acquisition": "High-density extracellular electrophysiology recordings from four Neuropixels datasets (mouse hippocampus, rat insula, macaque midbrain, macaque motor/premotor cortex), spike-sorted with Kilosort2.5 and Kilosort4 via SpikeInterface",
+    "language": "Python (PyTorch for the autoencoder; pip-installable package; merging logic also integrated into SpikeInterface)",
+    "animal": "Mouse; rat; macaque (nonhuman primate)",
+    "gpu_required": "Recommended (autoencoder training in the paper used an NVIDIA RTX 3080; full pipeline runs in under 10 minutes for a 410-unit, 60-minute recording)",
+    "difficulty": "intermediate",
+    "subjects": {
+      "count": "",
+      "strains": "",
+      "notes": ""
+    },
+    "tutorial": "",
+    "tutorial_intro": "SLAy is distributed as a pip-installable Python package and is designed to run on spike-sorting output that has already passed through SpikeInterface (e.g., sorted with Kilosort2.5 or Kilosort4). A simplified version of SLAy's merging logic (SLAy-L2, which skips the autoencoder step) has also been folded directly into SpikeInterface itself, so a lighter-weight version of this correction is available without installing the standalone package.",
+    "tutorial_steps": [
+      "Install the package with <code>pip install slay</code> (or clone <a href=\"https://github.com/saikoukunt/SLAy\">the GitHub repository</a> for the latest development version) alongside a working SpikeInterface installation.",
+      "Sort your recording as usual with Kilosort2.5 or Kilosort4 through SpikeInterface, then point SLAy at the resulting sorting output and the corresponding raw recording.",
+      "SLAy trains a dataset-specific autoencoder on localized 8-channel, 40-sample spike-waveform snippets (sorted by proximity to each unit's peak channel) to obtain a 15-dimensional latent space in which to measure waveform similarity between every pair of sorted units.",
+      "Run SLAy's automatic parameter-selection step: it injects simulated amplitude-, burst-, drift-, and random-type oversplitting into your own sorted data and uses a knee-finding procedure on the resulting recall-vs-extraneous-merging curve to set the merge-decision coefficients and threshold, so no manual tuning is required for a new dataset.",
+      "SLAy computes its combined merge score (waveform similarity + cross-correlogram structure − refractory-period-violation penalty) for every candidate unit pair and outputs a ranked list of suggested merges above threshold, which can be accepted automatically or reviewed manually (a smaller, higher-precision list than reviewing all pairwise comparisons by hand)."
+    ],
+    "tutorial_output": "A list of suggested unit merges (unit-ID pairs with their computed merge scores), which can be applied directly to the SpikeInterface sorting object to produce a curated sorting with oversplit units combined — ready for downstream single-unit analyses such as burst detection or population decoding.",
+    "sample_data": {
+      "text": "The macaque motor/premotor cortex recording (the \"rec_bank0_dense\" recording, 10-min, 384-channel Neuropixels 1.0, from B. Pesaran's lab) used to benchmark SLAy in the paper is publicly available via Code Ocean. The other three datasets (mouse hippocampus, rat insula, macaque midbrain) are large, high-dimensional Neuropixels recordings available from the corresponding authors upon reasonable request.",
+      "url": "https://codeocean.com/capsule/4337586/tree/v1"
+    },
+    "code": {
+      "repo_url": "https://github.com/saikoukunt/SLAy",
+      "platform": "github"
+    },
+    "extra_links": [
+      {
+        "label": "SpikeInterface (SLAy-L2 integration)",
+        "url": "https://github.com/SpikeInterface/spikeinterface"
+      },
+      {
+        "label": "Monkey motor cortex dataset (Code Ocean)",
+        "url": "https://codeocean.com/capsule/4337586/tree/v1"
+      }
+    ],
+    "related_ids": [],
+    "added_date": "2026-12-08",
     "added_by": "manual",
     "verified": true
   }
