@@ -1,0 +1,44 @@
+title: ProteinCoLoc streamlines Bayesian analysis of colocalization in microscopic images
+authors: Seefelder M., Kochanek S., Klein F.A.C.
+journal: Scientific Reports
+year: 2024
+date: 2024-06-10
+doi: 10.1038/s41598-024-63884-1
+paper_url: https://www.nature.com/articles/s41598-024-63884-1
+github_url: https://github.com/ma-seefelder/ProteinCoLoc
+access_status: open_access
+category: image-analysis, statistical-analysis
+tags: colocalization analysis, immunocytochemistry, Bayesian hierarchical model, Bayes factor, Otsu thresholding, automatic background detection, local correlation analysis, Pearson correlation, Spearman correlation, Kendall correlation, Julia, fluorescence microscopy, huntingtin, HAP40, Huntington disease, confocal microscopy
+data_acquisition: Multi-channel fluorescence confocal microscopy images (immunocytochemistry) of cultured cells (A549), with image file naming convention encoding image/channel identity; supports TIFF, TIF, JPG/JPEG, and PNG formats, plus a Julia function to convert Leica LIF files to TIFF
+language: Julia (ProteinCoLoc.jl package); also distributed as a compiled, platform-independent standalone application with a GUI (no programming required)
+animal: Not applicable — human-derived cell line (A549)
+difficulty: beginner
+gpu_required: No
+citation_count:
+added_date: 2026-12-08
+related_ids: 2020-12-14-cellpose, 2017-10-04-chips
+
+summary:
+ProteinCoLoc is a Bayesian colocalization-analysis tool for fluorescence microscopy that replaces manual background annotation and simple t-tests with automatic Otsu thresholding and a hierarchical Bayesian model, letting users compute Bayes factors for whether two proteins colocalize (globally or in local image patches) without needing to write code.
+
+abstract_long:
+Colocalization analysis — quantifying the spatial overlap between two or more fluorescently labeled proteins, molecular probes, or cellular structures in microscopy images — is a widely used but statistically tricky task: correlated pixel intensities violate the independence assumption of a standard Student's t-test (since neighboring pixels are autocorrelated), existing tools typically require labor-intensive manual background annotation from users, and most tools only report a single colocalization value for an entire image, missing spatially localized colocalization events. ProteinCoLoc addresses all three limitations. First, it automatically separates foreground signal from background noise in each channel using Otsu's thresholding, removing the need for manual background annotation (optionally refined using "pixel-wise" or "block-wise" shuffled control images generated automatically from the input data). Second, it computes a correlation coefficient (Pearson's, Spearman's, or Kendall's) between channel intensities within user-defined image patches, then fits a two-level Bayesian hierarchical model (using a Student-t likelihood for robustness to outliers) that estimates the mean correlation coefficient for a "sample" condition versus a "control" condition, along with their dispersion and degrees of freedom, using variational inference for fast approximate posterior sampling. From these posteriors, ProteinCoLoc computes a Bayes factor quantifying the evidence for a meaningful difference in colocalization (Δρ) between the sample and control conditions exceeding a user-specified threshold, replacing a simple significance test with a graded, interpretable measure of evidence. Third, a local correlation analysis computes and visualizes colocalization strength within small sub-image patches (on the order of 10–100 px²), revealing spatially localized colocalization patterns that a single whole-image statistic would average away. The authors validate ProteinCoLoc on two exemplary analyses: confirming strong nuclear colocalization between two different antibodies both detecting the huntingtin-associated protein 40 (HAP40) (Bayes factor ~49,399:1), and demonstrating partial, cytoplasm-enriched colocalization between overexpressed HAP40 and its binding partner huntingtin (HTT) (Bayes factor ~8.9:1 using Pearson correlation), consistent with the two proteins' known partial and condition-dependent interaction. ProteinCoLoc is implemented entirely in Julia, released under the GNU AGPL v3 license, and is distributed both as a Julia package (for high-throughput/scripted use) and as a compiled, dependency-free standalone application with a graphical user interface built with Mousetrap.jl, requiring no programming skills to use.
+
+extra_links:
+Zenodo archive (standalone compiled application) | https://doi.org/10.5281/zenodo.10977960
+
+sample_data_text: The paper's two exemplary analyses use confocal microscopy images of A549 cells transfected with full-length HAP40 and/or HTT plasmids (co-stained with antibodies against HAP40, the Strep-tag, and the FLAG-tag, plus DAPI); all original microscopy images are provided as supplementary files with the paper, along with a Jupyter notebook and step-by-step manual to replicate the analyses.
+sample_data_url: https://doi.org/10.1038/s41598-024-63884-1
+
+tutorial_intro:
+ProteinCoLoc expects multi-channel microscopy images (TIFF/TIF/JPG/PNG) organized so that all images belonging to the same biological condition are in the same folder, with each channel saved as a separate file following the naming convention <code>[imagename]_c[channelID].tiff</code> (e.g. <code>20231212_HEK293_HAP40_c1.tiff</code> for channel 1) — no fixed limit on the number of channels, images, or image dimensions.
+
+tutorial_steps:
+Download the standalone compiled application (no installation of Julia required) from the Zenodo archive, or install the ProteinCoLoc.jl package directly in Julia (v1.10+) for scripted/high-throughput use — all dependencies are declared in the package's Project.toml and installed automatically via Julia's package manager.
+Organize your sample-condition and control-condition images into separate folders following the <code>[imagename]_c[channelID].tiff</code> naming convention; if you don't have true negative-control images, ProteinCoLoc can generate synthetic controls automatically via pixel-wise or block-wise shuffling of your own images.
+In the GUI (or via the Julia API), load the sample and control image sets, select the correlation metric (Pearson, Spearman, or Kendall), set the number of image patches to use for local correlation analysis, and specify your colocalization threshold Δρ₀ (the paper uses a default of 0.1).
+Run the Bayesian analysis: ProteinCoLoc performs Otsu's thresholding to separate signal from background automatically, computes patch-wise correlations, and fits the hierarchical Bayesian model via variational inference (Turing.jl) to obtain posterior distributions for the global and per-image correlation parameters.
+Inspect the automatically generated plots — posterior distributions of all global parameters (ρ, ν, σ, τ, Δρ), the Bayes factor plot for your chosen Δρ₀ threshold, the Bayes factor range plot across a range of thresholds, and the local correlation plot — to interpret both the overall strength of colocalization and its spatial distribution within the imaged cells.
+
+tutorial_output:
+Posterior distributions and Bayes factors quantifying the evidence that two channels' colocalization differs meaningfully (by more than a chosen threshold Δρ₀) between your sample and control conditions, plus a local correlation map showing where within each image that colocalization is concentrated — all generated automatically as plots, without manual background annotation or hands-on statistical analysis.
