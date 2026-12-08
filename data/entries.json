@@ -4055,5 +4055,84 @@
     "added_date": "2026-12-08",
     "added_by": "manual",
     "verified": true
+  },
+  {
+    "id": "2026-01-01-banos",
+    "title": "From eye to AI: studying rodent social behavior in the era of machine learning",
+    "authors": "Chindemi G., Bellone C., Girard B.",
+    "journal": "Neuroscience & Biobehavioral Reviews",
+    "year": 2026,
+    "date": "2026-01-01",
+    "doi": "10.1016/j.neubiorev.2026.106766",
+    "paper_url": "https://www.sciencedirect.com/science/article/pii/S014976342600223X",
+    "website_url": "",
+    "access_status": "paywall_restricted",
+    "citation_count": null,
+    "category": "automated-behavioral-tracking",
+    "categories": [
+      "automated-behavioral-tracking",
+      "statistical-analysis"
+    ],
+    "tags": [
+      "behavior annotation",
+      "ethology",
+      "benchmarking",
+      "ground-truth validation",
+      "machine learning",
+      "social behavior",
+      "rodent",
+      "review",
+      "segment-level scoring",
+      "detection accuracy",
+      "segment overlap",
+      "temporal precision",
+      "intra-bout continuity",
+      "MATLAB",
+      "Python"
+    ],
+    "summary": "This review on using machine learning to study rodent social behavior introduces BANOS (Behavior ANnOtation Score), a companion evaluation package that scores how well an algorithmic (or human) behavior annotation matches a ground-truth annotation, using four segment-level ethological metrics rather than simple frame-by-frame accuracy.",
+    "abstract_long": "The study of rodent social behavior has historically relied on direct human observation and manual scoring of behaviors from video, which is slow, labor-intensive, and subject to inter-rater bias. This review surveys the pipeline that is replacing that process — pose estimation, automated behavior classification, and downstream analysis — summarizing the main tools available at each step, their relative strengths and limitations, and practical solutions to common pitfalls, aimed especially at researchers who are new to these methods. A key recurring problem the authors identify is that both human and algorithmic behavior annotations contain systematic biases, and that standard frame-wise accuracy metrics poorly capture the kinds of errors that matter ethologically (e.g., a predicted behavioral bout that is shifted in time, fragmented, or has imprecise boundaries, versus one that is simply missing). To address this, the authors introduce BANOS, a lightweight, open-source evaluation package that scores predicted behavior annotations against ground truth using four complementary metrics computed at the level of behavioral \"bouts\" (runs of consecutive frames) rather than individual frames: Detection Accuracy (precision/recall/F1 over bouts), Segment Overlap (temporal intersection-over-union between predicted and real bouts), Temporal Precision (how closely predicted bout boundaries match the real ones), and Intra-bout Continuity (how stable predicted labels are within a true bout). BANOS is designed to be annotation-method-agnostic — it can benchmark a machine-learning classifier against human annotators, compare two human annotators against each other, or validate a new automated pipeline against an established one — and is distributed as both a Python package and a MATLAB implementation.",
+    "data_acquisition": "Not applicable — BANOS (Behavior ANnOtation Score) is a general-purpose evaluation package that compares frame-by-frame behavior labels (from any automated classifier or human annotator) against a ground-truth annotation set, typically derived from video of rodent social behavior",
+    "language": "Python (pip-installable); MATLAB implementation also available",
+    "animal": "Not species-specific (rodent social-behavior focus)",
+    "gpu_required": "",
+    "difficulty": "beginner",
+    "subjects": {
+      "count": "",
+      "strains": "",
+      "notes": ""
+    },
+    "tutorial": "",
+    "tutorial_intro": "BANOS takes two sets of per-frame behavior labels as input — a \"prediction\" set (from your classifier, or a second annotator) and a \"ground truth\" set — each formatted as a table with one row per frame and one binary (0/1) column per behavior of interest.",
+    "tutorial_steps": [
+      "Install with <code>pip install banos</code> (dependencies: numpy, pandas, scipy; a MATLAB implementation is also available in the GitHub repository for users who prefer that environment).",
+      "Prepare your predicted and ground-truth annotations as DataFrames (or MATLAB tables) with matching frame counts, one row per video frame and one binary column per behavior label.",
+      "Score a single recording by calling <code>banos.score(pred, gt)</code>, which returns a dictionary per behavior with precision, recall, f1_score, segment overlap (so), temporal precision, and intra-bout continuity (ic).",
+      "For multiple recordings or subjects, pass a dictionary of (prediction, ground-truth) pairs instead of a single pair — BANOS returns both per-group and pooled overall metrics, with an <code>aggregation</code> argument (\"per_file\" or \"pooled\") to control how results across recordings are combined.",
+      "Use the optional <code>matching</code> and <code>missed_bouts</code> arguments to tune how predicted bouts are matched to ground-truth bouts (for example, how partial temporal overlap is handled) when benchmarking a new automated classifier against an established one or against human annotators."
+    ],
+    "tutorial_output": "A set of segment-level agreement scores per behavior (and, for multi-recording runs, per group and pooled across the dataset) — detection precision/recall/F1, segment overlap, temporal precision, and intra-bout continuity — giving a more ethologically meaningful picture of annotation quality than simple frame-by-frame accuracy, useful for validating a new automated behavior classifier before trusting it on real experimental data.",
+    "sample_data": {
+      "text": "",
+      "url": ""
+    },
+    "code": {
+      "repo_url": "https://github.com/BelloneLab/BANOS",
+      "platform": "github"
+    },
+    "extra_links": [
+      {
+        "label": "arXiv preprint (open access)",
+        "url": "https://arxiv.org/abs/2508.04255"
+      },
+      {
+        "label": "BANOS on PyPI",
+        "url": "https://pypi.org/project/banos"
+      }
+    ],
+    "related_ids": [],
+    "added_date": "2026-12-08",
+    "added_by": "manual",
+    "verified": true
   }
 ]
