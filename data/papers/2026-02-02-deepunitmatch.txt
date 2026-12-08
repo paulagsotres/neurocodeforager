@@ -1,0 +1,46 @@
+title: DeepUnitMatch: tracking neurons across days in electrophysiology using Deep Neural Networks
+authors: Agarwal S., Qiu W., Harris K.D., van Beest E., Bimbard C.
+journal: bioRxiv (preprint)
+year: 2026
+date: 2026-02-02
+doi: 10.64898/2026.01.30.702777
+paper_url: https://www.biorxiv.org/content/10.64898/2026.01.30.702777v1.full
+github_url: https://github.com/EnnyvanBeest/UnitMatch/tree/main/UnitMatchPy
+access_status: open_access
+category: electrophysiology, neural-networks
+tags: neuron tracking, cell tracking across days, UnitMatch, waveform similarity, deep learning, autoencoder, contrastive learning, convolutional neural network, Neuropixels, chronic recordings, spike sorting, Kilosort, SpikeInterface, split-unit merging, representational drift
+data_acquisition: Chronic high-density extracellular electrophysiology recordings from 18 mice implanted with Neuropixels 2.0 probes, spike-sorted with Kilosort, with neurons tracked across recording sessions spanning days to weeks
+language: Python (UnitMatchPy package, pip-installable, built on PyTorch)
+animal: Mouse
+difficulty: advanced
+gpu_required: Recommended (deep convolutional network training for waveform feature extraction)
+citation_count:
+added_date: 2026-12-08
+related_ids: 2024-04-08-kilosort4, 2020-11-10-spikeinterface
+
+summary:
+DeepUnitMatch tracks the identity of individual neurons across separate electrophysiology recording sessions (days to weeks apart) using only their spike waveforms — not their spiking patterns — by replacing UnitMatch's hand-engineered waveform-similarity features with a deep neural network (trained via autoencoding plus contrastive learning), finding more correct matches than UnitMatch while staying accurate even across long time gaps.
+
+abstract_long:
+Tracking the same single neurons across multiple recording sessions is essential for studying neural processes like learning and memory that unfold over days, but doing so from spike waveforms alone (without relying on the neurons' functional/spiking properties, which would risk circularity for many scientific questions) has previously depended on human-engineered similarity features, as in the current best method, UnitMatch. DeepUnitMatch keeps UnitMatch's overall pipeline (waveform extraction, similarity computation, drift correction, Naive Bayes-based match probability, and cross-session tracking) but replaces its engineered similarity features with a deep convolutional neural network. For each putative neuron, a waveform "snippet" (the 30 channels around its peak-amplitude channel) is passed through a network trained in two stages: first as an autoencoder (to learn a general, compressed 256-dimensional representation of spike waveforms by reconstructing them), then fine-tuned with a contrastive loss so that waveforms from the same neuron (across the two halves of a recording) get similar representations while waveforms from different neurons get dissimilar ones. The resulting network representations capture known waveform properties like spike duration and spatial decay, and the cosine similarity between them is combined with each neuron's drift-corrected position to identify matches across sessions. Using inter-spike-interval histogram correlation as an independent, held-out functional fingerprint to validate matches (not used during matching itself), DeepUnitMatch outperformed UnitMatch on Neuropixels 2.0 recordings from 18 chronically implanted mice: it achieved higher AUC when the number of matches was fixed to UnitMatch's count, and found ~40% more matches on average while maintaining similar accuracy when each algorithm set its own threshold — indicating that the extra matches were real neurons that UnitMatch had missed, not false positives. This advantage held across different numbers of days between recording sessions, including gaps of more than 100 days. Because it is built directly into the existing UnitMatch pipeline (and is compatible with SpikeInterface), DeepUnitMatch requires no changes to waveform file formats and can also be used to merge units mistakenly split by the upstream spike-sorting algorithm.
+
+extra_links:
+UnitMatch main repository (DeepUnitMatch is distributed within it) | https://github.com/EnnyvanBeest/UnitMatch
+UnitMatchPy on PyPI | https://pypi.org/project/UnitMatchPy/
+van Beest et al. 2025, original UnitMatch paper (Nat. Methods) | https://doi.org/10.1038/s41592-024-02593-7
+
+sample_data_text: Part of the underlying chronic Neuropixels 2.0 dataset (from the original UnitMatch paper) is already publicly available; the remainder is planned for release upon publication.
+sample_data_url: https://doi.org/10.6084/m9.figshare.24305758.v1
+
+tutorial_intro:
+DeepUnitMatch is distributed as part of the UnitMatchPy package, so it uses the same inputs as UnitMatch: spike-sorted waveform data (e.g., from Kilosort via SpikeInterface) from two or more recording sessions you want to match neurons across, with no changes required to your existing waveform file format.
+
+tutorial_steps:
+Install with <code>pip install UnitMatchPy</code> (PyTorch required for the deep-learning waveform similarity module; GPU recommended).
+Spike-sort each recording session independently (e.g., with Kilosort) and, for each well-isolated single unit, extract its average waveform snippet (30 channels around the peak-amplitude channel) from each half of the recording — the same preprocessing step UnitMatch uses.
+Pass the waveform snippets through DeepUnitMatch's pretrained convolutional encoder (autoencoder-pretrained, then contrastively fine-tuned) to obtain a 256-dimensional representation per neuron, and compute the pairwise cosine similarity matrix across all neurons from all sessions.
+Combine the similarity matrix with drift-corrected spatial position (Euclidean distance between neurons' probe positions, corrected using an initial pass of putative matches) to find putative matches, then fit the Naive Bayes classifier over these to obtain a match probability for every pair of neurons across sessions.
+Use directional and conflict filters (requiring mutual high match probability, and resolving one-to-many matches by keeping only the best-scoring pair) to obtain the final set of cross-session matches, then optionally run UnitMatch's tracking module to assign each tracked neuron a single consistent identity across all recordings — or use the same similarity scores within a session to detect and merge spike-sorting "split units."
+
+tutorial_output:
+A match-probability matrix between neurons recorded in different sessions, a filtered set of final cross-session matches, and (optionally) unique identification numbers assigning a consistent identity to each neuron tracked across all provided recordings — usable directly for longitudinal analyses of the same neurons' activity over days to weeks.

@@ -1,0 +1,45 @@
+title: Learning predictive latent structure from unclustered neural spike trains
+authors: Bray S.R., Kay K., Li C.J., Denovellis E.L., Comrie A.E., Joshi A., Sun X., Kaplan A.D., Eden U.T., Frank L.M.
+journal: bioRxiv (preprint)
+year: 2026
+date: 2026-11-16
+doi: 10.64898/2026.11.13.766468
+paper_url: https://www.biorxiv.org/content/10.64898/2026.11.13.766468v1.full
+github_url: https://github.com/samuelbray32/c3po
+access_status: open_access
+category: electrophysiology, neural-networks, statistical-analysis
+tags: clusterless decoding, point process, spike sorting-free, contrastive learning, latent variable model, contrastive predictive coding, noise contrastive estimation, WaveNet, hippocampus, entorhinal cortex, prefrontal cortex, theta phase precession, sharp-wave ripples, replay, Spyglass, DANDI, real-time decoding
+data_acquisition: High-density extracellular electrophysiology spike waveform events (unclustered/unsorted, i.e. no spike-sorting step) from tetrode and polymer-probe/Neuropixels recordings across multiple species and brain regions (rat hippocampal CA1 and medial entorhinal cortex, rat medial prefrontal cortex, macaque S1 and dorsomedial frontal cortex, mouse visual cortex, human posterior parietal cortex), plus a synthetic benchmark dataset
+language: Python (c3po-neuro pip package; Spyglass integration via spyglass_c3po; Google Colab notebook provided for cloud training)
+animal: Rat; macaque (nonhuman primate); mouse; human
+difficulty: advanced
+gpu_required: Recommended (reported ~7.5 minutes of training per million spike events on an NVIDIA A100 GPU)
+citation_count:
+added_date: 2026-12-08
+
+summary:
+C3PO (Contrastive Prediction of Point-Process Observations) is an unsupervised method that learns an interpretable, predictive latent representation directly from raw, unclustered (unsorted) electrophysiology spike events — recovering known behavioral and internal-state variables (position, head direction, proprioception, motivation) without spike sorting or time-binning, and letting individual neurons be mapped directly onto the discovered population-level features.
+
+abstract_long:
+Most methods for extracting low-dimensional latent structure from neural population activity (PCA, GPFA, jPCA, LFADS, CEBRA, and similar) require spikes to first be sorted into single units and binned or smoothed in time, which discards information, limits temporal resolution, and is especially costly for high-density, many-electrode probes. C3PO instead models the raw marked point process directly: each detected spike event is represented by its inter-spike interval and a low-dimensional "mark" embedding of its waveform features (learned by a neural network), and a causal WaveNet-style dilated convolutional network integrates the history of these embedded events into a "context" vector that predicts the instantaneous firing rate of future spikes. Training uses a contrastive objective adapted from Noise Contrastive Estimation/InfoNCE, which avoids the intractable likelihood normalization that point-process models usually require, by having the model distinguish each true next spike event from randomly sampled negative events. Because context and waveform-mark embeddings share a single predictive space, each neuron's mean embedding gives a direct, interpretable mapping between the learned population-level context and that neuron's own tuning, and directions in context space can be read out as neural assemblies. Without any behavioral annotation during training, C3PO recovered latent structure matching known generative variables across a wide range of datasets: periodic phase in a synthetic benchmark; movement direction and biomechanical variables from macaque S1; theta phase, head direction, and spatial position (including grid-like structure) from rat medial entorhinal cortex; theta-locked "replay" sequences compressed into milliseconds during hippocampal sharp-wave ripples; and, in rat medial prefrontal cortex during a foraging task, both fast trial-progression dynamics and a slow, previously uncharacterized internal "motivation" state preceding task disengagement, which was differentially expressed by putative excitatory versus inhibitory neurons. The authors also built an automated pipeline that trained C3PO models (with default settings, no manual tuning) on 51 public high-density recordings pulled directly from the DANDI archive, recovering sensible structure in every dataset tested — including human BCI finger-movement signals, macaque interval-timing dynamics, and mouse visual-cortex responses to electrical microstimulation — demonstrating that C3PO works as a scalable, largely parameter-free discovery tool across species, brain regions, and probe types, with routes to real-time and brain-computer-interface applications given that it never requires an explicit spike-sorting step.
+
+extra_links:
+Spyglass integration (spyglass_c3po) | https://github.com/samuelbray32/spyglass_c3po
+Analysis/figure reproduction code + Docker environment | https://github.com/samuelbray32/c3po_publication
+Google Colab tutorial (cloud training, no local install) | https://colab.research.google.com/github/samuelbray32/c3po/blob/main/tutorial/c3po_dandi_colab.ipynb
+
+sample_data_text: The paper's automated DANDI-archive pipeline screened for public NWB recordings with at least 50 sorted units and 15 minutes of data, identifying 51 eligible datasets across species and brain regions; trained models and example datasets (including the synthetic toy dataset and the macaque S1, rat MEC, mPFC and CA1 recordings analyzed in the paper) are shared via a Hugging Face dataset repository and the DANDI Archive.
+sample_data_url: https://huggingface.co/datasets/samuelbray32/c3po_publication
+
+tutorial_intro:
+C3PO is distributed as the pip-installable c3po-neuro package and includes a command-line interface that can pull spike data directly from NWB files on the DANDI archive, so you can try the full pipeline on public data without writing a custom loader, or point it at your own extracellular recording (sorted or unsorted) once it is in a compatible format.
+
+tutorial_steps:
+Install with <code>pip install c3po-neuro</code> (GPU + PyTorch/CUDA recommended for anything beyond small test recordings), or use the provided Google Colab notebook to train on cloud compute without a local install.
+Prepare your spike data as a sequence of waveform-feature events (e.g., peak amplitude per electrode channel) together with their inter-spike intervals — this can come from fully unsorted ("clusterless") threshold-crossing events, already spike-sorted units, or a hybrid of both.
+For a quick start on public data, use the DANDI command-line interface: point it at a Dandiset identifier and NWB asset path, and C3PO will stream the recording, build a default-architecture model (mark embedding network + WaveNet-style context encoder), and train it with the contrastive point-process objective.
+Inspect the learned context vector by projecting it onto its leading principal components — these typically organize by known generative variables (e.g., position, head direction, theta phase, task stage) even though no behavioral labels were used during training.
+Link population-level structure back to single neurons by examining each neuron's mean waveform-mark embedding and its projection onto context directions of interest, which quantifies that neuron's participation in a given latent feature or neural assembly; optionally fit a simple downstream decoder (e.g., linear or multinomial logistic regression) from context to a behavioral variable to benchmark decoding accuracy.
+
+tutorial_output:
+A trained context model producing, for any new spike sequence, a continuous, millisecond-resolution latent "context" trajectory (no binning required) that can be decomposed via PCA into interpretable components tied to behavioral or internal-state variables, plus a signed per-neuron embedding that maps every recorded unit — sorted or unsorted — onto those same latent dimensions for single-neuron interpretation.

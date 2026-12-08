@@ -1,0 +1,44 @@
+title: SLAy-ing oversplitting errors in high-density electrophysiology spike sorting
+authors: Koukuntla S., DeWeese T., Cheng A., Mildren R., Lawrence A., Graves A.R., Cullen K.E., Colonell J., Harris T.D., Charles A.S.
+journal: Nature Methods
+year: 2026
+date: 2026-12-01
+doi: 10.1038/s41592-026-03311-7
+paper_url: https://www.nature.com/articles/s41592-026-03311-7
+github_url: https://github.com/saikoukunt/SLAy
+access_status: open_access
+category: electrophysiology, neural-networks
+tags: spike sorting, oversplitting, unit merging, template matching, autoencoder, waveform similarity, cross-correlogram, earth mover's distance, refractory period violations, high-density electrophysiology, Neuropixels, Kilosort, SpikeInterface, automated curation, spike-sorting curation
+data_acquisition: High-density extracellular electrophysiology recordings from four Neuropixels datasets (mouse hippocampus, rat insula, macaque midbrain, macaque motor/premotor cortex), spike-sorted with Kilosort2.5 and Kilosort4 via SpikeInterface
+language: Python (PyTorch for the autoencoder; pip-installable package; merging logic also integrated into SpikeInterface)
+animal: Mouse; rat; macaque (nonhuman primate)
+difficulty: intermediate
+gpu_required: Recommended (autoencoder training in the paper used an NVIDIA RTX 3080; full pipeline runs in under 10 minutes for a 410-unit, 60-minute recording)
+citation_count:
+added_date: 2026-12-08
+
+summary:
+SLAy (Spike-sorting Lapse Amelioration System) is an automated algorithm that corrects oversplitting errors left behind by template-matching spike sorters (like Kilosort), using a neural-network-based waveform similarity metric plus a cross-correlogram shape metric to decide which sorted units should be merged — recovering ~97% of the merges human curators would identify by hand, while curators agree with ~90% of SLAy's own merge suggestions.
+
+abstract_long:
+High-density electrophysiology probes such as Neuropixels record hundreds of neurons simultaneously, but automated spike sorters systematically "oversplit" spikes from single ground-truth neurons into multiple detected units — errors that conventionally require slow, subjective manual curation to fix. SLAy addresses this by training a small autoencoder (per dataset) that learns a 15-dimensional nonlinear latent representation of localized spike waveform snippets, which is used to compute a waveform-similarity metric that is more robust to drift, bursting, and spatial decay than classical L2-distance or PCA-based measures. This similarity metric is combined with a cross-correlogram (CCG) structure metric — computed as the earth-mover's distance between the observed CCG and a uniform distribution — and a refractory-period-violation penalty, into a single weighted merge-decision score. SLAy also introduces a procedure for automatically tuning its own parameters: it injects four realistic classes of simulated oversplitting (amplitude-based, burst-based, drift-based, and random) into real sorted recordings, then selects parameters via a knee-finding procedure on the resulting recall-versus-extraneous-merging curve, removing the need for manual parameter adjustment. Across four Neuropixels datasets (mouse hippocampus, rat insula, macaque midbrain, and macaque motor/premotor cortex) sorted with both Kilosort2.5 and Kilosort4, SLAy recovers ~97% of merges independently identified by human curators, and curators agree with ~90% of SLAy's suggested merges — substantially outperforming an existing similarity-correlogram merging algorithm available in SpikeInterface, even after that algorithm was given the same automatic parameter-tuning treatment. SLAy also identified valid merges that human curators initially missed. Ablation experiments confirmed that the gains come specifically from the nonlinear autoencoder features: versions of SLAy using L2 waveform distance or PCA features in their place showed noticeably lower agreement with human curators. The authors frame SLAy as a critical building block for fully automated spike-sorting curation pipelines, alongside existing automated unit-quality-labeling tools, as ephys recordings keep growing in scale.
+
+extra_links:
+SpikeInterface (SLAy-L2 integration) | https://github.com/SpikeInterface/spikeinterface
+Monkey motor cortex dataset (Code Ocean) | https://codeocean.com/capsule/4337586/tree/v1
+
+sample_data_text: The macaque motor/premotor cortex recording (the "rec_bank0_dense" recording, 10-min, 384-channel Neuropixels 1.0, from B. Pesaran's lab) used to benchmark SLAy in the paper is publicly available via Code Ocean. The other three datasets (mouse hippocampus, rat insula, macaque midbrain) are large, high-dimensional Neuropixels recordings available from the corresponding authors upon reasonable request.
+sample_data_url: https://codeocean.com/capsule/4337586/tree/v1
+
+tutorial_intro:
+SLAy is distributed as a pip-installable Python package and is designed to run on spike-sorting output that has already passed through SpikeInterface (e.g., sorted with Kilosort2.5 or Kilosort4). A simplified version of SLAy's merging logic (SLAy-L2, which skips the autoencoder step) has also been folded directly into SpikeInterface itself, so a lighter-weight version of this correction is available without installing the standalone package.
+
+tutorial_steps:
+Install the package with <code>pip install slay</code> (or clone <a href="https://github.com/saikoukunt/SLAy">the GitHub repository</a> for the latest development version) alongside a working SpikeInterface installation.
+Sort your recording as usual with Kilosort2.5 or Kilosort4 through SpikeInterface, then point SLAy at the resulting sorting output and the corresponding raw recording.
+SLAy trains a dataset-specific autoencoder on localized 8-channel, 40-sample spike-waveform snippets (sorted by proximity to each unit's peak channel) to obtain a 15-dimensional latent space in which to measure waveform similarity between every pair of sorted units.
+Run SLAy's automatic parameter-selection step: it injects simulated amplitude-, burst-, drift-, and random-type oversplitting into your own sorted data and uses a knee-finding procedure on the resulting recall-vs-extraneous-merging curve to set the merge-decision coefficients and threshold, so no manual tuning is required for a new dataset.
+SLAy computes its combined merge score (waveform similarity + cross-correlogram structure − refractory-period-violation penalty) for every candidate unit pair and outputs a ranked list of suggested merges above threshold, which can be accepted automatically or reviewed manually (a smaller, higher-precision list than reviewing all pairwise comparisons by hand).
+
+tutorial_output:
+A list of suggested unit merges (unit-ID pairs with their computed merge scores), which can be applied directly to the SpikeInterface sorting object to produce a curated sorting with oversplit units combined — ready for downstream single-unit analyses such as burst detection or population decoding.
